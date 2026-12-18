@@ -72,3 +72,18 @@ def test_variation_knows_final_position():
     assert variation.final_fen == (
         "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
     )
+
+
+def test_variation_notes_are_padded_to_move_count():
+    variation = Variation(name="Short", moves=["e4", "e5", "Nf3"], notes=["Mərkəz"])
+    assert variation.notes == ["Mərkəz", "", ""]
+
+
+def test_variation_without_notes_gets_empty_notes():
+    variation = Variation(name="Plain", moves=["e4", "e5"])
+    assert variation.notes == ["", ""]
+
+
+def test_variation_with_too_many_notes_rejected():
+    with pytest.raises(ValueError):
+        Variation(name="Bad", moves=["e4"], notes=["a", "b"])

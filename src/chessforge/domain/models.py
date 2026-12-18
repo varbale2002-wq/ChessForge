@@ -50,12 +50,16 @@ class Variation:
     name: str
     moves: list[str]  # SAN moves, e.g. ["e4", "e5", "Nf3"]
     idea: str = ""
+    notes: list[str] = field(default_factory=list)  # notes[i] explains moves[i]
 
     def __post_init__(self) -> None:
         if not self.name.strip():
             raise ValueError("Variation name cannot be empty")
         if not self.moves:
             raise ValueError("Variation must have at least one move")
+        if len(self.notes) > len(self.moves):
+            raise ValueError("A variation cannot have more notes than moves")
+        self.notes = self.notes + [""] * (len(self.moves) - len(self.notes))
         # Raises IllegalMoveError (a ValueError) if any move cannot be played.
         self.final_fen = line_to_fen(self.moves)
 

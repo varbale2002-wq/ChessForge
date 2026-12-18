@@ -46,3 +46,12 @@ def test_list_names_sorted():
     repo.save(italian_game())
     repo.save(Opening(name="Sicilian Defense", color="black", eco="B20"))
     assert repo.list_names() == ["Sicilian Defense", "İtalyan oyunu"]
+
+
+def test_move_notes_survive_save_and_load():
+    repo = OpeningRepository()
+    repo.save(italian_game())
+    loaded = repo.get("İtalyan oyunu")
+    first_line = loaded.variations[0]
+    assert len(first_line.notes) == len(first_line.moves)
+    assert "f7" in first_line.notes[4]  # the Bc4 explanation

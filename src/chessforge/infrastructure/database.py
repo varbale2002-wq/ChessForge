@@ -1,5 +1,6 @@
 """SQLite storage for openings and their variations."""
 
+import json
 from pathlib import Path
 
 from sqlalchemy import ForeignKey, String, Text, create_engine, select
@@ -46,6 +47,7 @@ class VariationRow(Base):
     name: Mapped[str] = mapped_column(String(200))
     moves: Mapped[str] = mapped_column(Text)  # SAN moves separated by spaces
     idea: Mapped[str] = mapped_column(Text, default="")
+    notes: Mapped[str] = mapped_column(Text, default="[]")  # JSON list of strings
     opening: Mapped[OpeningRow] = relationship(back_populates="variations")
 
 
@@ -61,6 +63,7 @@ def _to_row(opening: Opening) -> OpeningRow:
                 name=variation.name,
                 moves=" ".join(variation.moves),
                 idea=variation.idea,
+                notes=json.dumps(variation.notes, ensure_ascii=False),
             )
             for index, variation in enumerate(opening.variations)
         ],
@@ -75,6 +78,7 @@ def _to_domain(row: OpeningRow) -> Opening:
                 name=variation.name,
                 moves=variation.moves.split(),
                 idea=variation.idea,
+                notes=json.loads(variation.notes),
             )
         )
     return opening

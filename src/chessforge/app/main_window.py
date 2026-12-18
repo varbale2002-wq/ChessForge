@@ -2,7 +2,6 @@
 
 from html import escape
 
-import chess
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
@@ -16,7 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from chessforge.app.board_widget import BoardWidget
+from chessforge.app.line_player import LinePlayer
 from chessforge.domain.models import Opening
 from chessforge.domain.rules import format_moves
 from chessforge.services.openings import OpeningService
@@ -55,7 +54,7 @@ class OpeningsPage(QWidget):
 
         self._openings_list = QListWidget()
         self._variations_list = QListWidget()
-        self._board = BoardWidget()
+        self._player = LinePlayer()
         self._details = QTextBrowser()
 
         left = QWidget()
@@ -68,7 +67,7 @@ class OpeningsPage(QWidget):
 
         splitter = QSplitter()
         splitter.addWidget(left)
-        splitter.addWidget(self._board)
+        splitter.addWidget(self._player)
         splitter.addWidget(self._details)
         splitter.setStretchFactor(0, 1)
         splitter.setStretchFactor(1, 3)
@@ -87,13 +86,12 @@ class OpeningsPage(QWidget):
     def _show_opening(self, name: str) -> None:
         self._opening = self._service.get_opening(name)
         self._variations_list.clear()
-        self._board.set_fen(chess.STARTING_FEN)
+        self._player.clear()
 
         if self._opening is None:
             self._details.setHtml("<p>Açılış tapılmadı.</p>")
             return
 
-        self._board.set_flipped(self._opening.color == "black")
         self._details.setHtml(opening_to_html(self._opening))
         self._variations_list.addItems([v.name for v in self._opening.variations])
         if self._variations_list.count() > 0:
@@ -102,14 +100,17 @@ class OpeningsPage(QWidget):
     def _show_variation(self, row: int) -> None:
         if self._opening is None or not 0 <= row < len(self._opening.variations):
             return
-        self._board.set_fen(self._opening.variations[row].final_fen)
+        self._player.set_variation(
+            self._opening.variations[row],
+            flipped=self._opening.color == "black",
+        )
 
 
 class MainWindow(QMainWindow):
     def __init__(self, opening_service: OpeningService) -> None:
         super().__init__()
         self.setWindowTitle("ChessForge")
-        self.resize(1200, 700)
+        self.resize(1300, 750)
 
         self._sidebar = QListWidget()
         self._sidebar.setFixedWidth(180)

@@ -45,3 +45,28 @@ def test_format_moves_adds_move_numbers():
 
     assert format_moves(["e4", "e5", "Nf3"]) == "1. e4 e5 2. Nf3"
     assert format_moves([]) == ""
+
+
+def test_positions_along_line_has_one_more_item_than_moves():
+    from chessforge.domain.rules import positions_along_line
+
+    moves = ["e4", "e5", "Nf3"]
+    fens = positions_along_line(moves)
+    assert len(fens) == 4
+    assert fens[0] == play_line([]).fen()
+    assert fens[-1] == line_to_fen(moves)
+
+
+def test_positions_along_line_rejects_illegal_move():
+    from chessforge.domain.rules import positions_along_line
+
+    with pytest.raises(IllegalMoveError):
+        positions_along_line(["e4", "Qh9"])
+
+
+def test_move_label_for_white_and_black():
+    from chessforge.domain.rules import move_label
+
+    assert move_label(0, "e4") == "1. e4"
+    assert move_label(1, "e5") == "1... e5"
+    assert move_label(4, "Bc4") == "3. Bc4"

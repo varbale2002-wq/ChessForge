@@ -41,3 +41,25 @@ def format_moves(moves: list[str]) -> str:
         else:
             parts.append(san)
     return " ".join(parts)
+
+
+def positions_along_line(moves: list[str], start_fen: str | None = None) -> list[str]:
+    """Return FENs for every step of a line: the start position, then after each move.
+
+    The result has len(moves) + 1 items. Raises IllegalMoveError on the first bad move.
+    """
+    board = chess.Board(start_fen) if start_fen else chess.Board()
+    fens = [board.fen()]
+    for number, san in enumerate(moves, start=1):
+        try:
+            board.push_san(san)
+        except ValueError as exc:
+            raise IllegalMoveError(san, number, board.fen()) from exc
+        fens.append(board.fen())
+    return fens
+
+
+def move_label(index: int, san: str) -> str:
+    """Label a move by its 0-based index: 0 -> '1. e4', 1 -> '1... e5'."""
+    number = index // 2 + 1
+    return f"{number}. {san}" if index % 2 == 0 else f"{number}... {san}"

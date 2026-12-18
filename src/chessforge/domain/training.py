@@ -29,6 +29,7 @@ class TrainingSession:
         self._moves = line_moves(variation.moves)
         self._board = chess.Board()
         self._index = 0  # how many moves of the line are on the board
+        self._last_move: chess.Move | None = None
         self.mistakes = 0
         self.correct_moves = 0
 
@@ -39,6 +40,16 @@ class TrainingSession:
     @property
     def fen(self) -> str:
         return self._board.fen()
+
+    @property
+    def last_move(self) -> chess.Move | None:
+        """The last move played on the board, or None at the start."""
+        return self._last_move
+
+    @property
+    def expected_move(self) -> chess.Move | None:
+        """The move the line wants next, or None when the line is over."""
+        return None if self.finished else self._moves[self._index]
 
     @property
     def finished(self) -> bool:
@@ -59,7 +70,8 @@ class TrainingSession:
 
     def _advance(self) -> str:
         san = self._variation.moves[self._index]
-        self._board.push(self._moves[self._index])
+        self._last_move = self._moves[self._index]
+        self._board.push(self._last_move)
         self._index += 1
         return san
 

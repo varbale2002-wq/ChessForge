@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from chessforge.app.line_player import LinePlayer
+from chessforge.app.training_page import TrainingPage
 from chessforge.domain.models import Opening
 from chessforge.domain.rules import format_moves
 from chessforge.services.openings import OpeningService
@@ -120,7 +121,7 @@ class MainWindow(QMainWindow):
         sections: list[tuple[str, QWidget]] = [
             ("Dashboard", PlaceholderPage("Dashboard")),
             ("Açılışlar", OpeningsPage(opening_service)),
-            ("Təlim", PlaceholderPage("Təlim")),
+            ("Təlim", TrainingPage(opening_service)),
             ("Analiz", PlaceholderPage("Analiz")),
         ]
         for title, page in sections:

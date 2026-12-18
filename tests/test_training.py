@@ -101,3 +101,20 @@ def test_line_ending_on_opponents_move_finishes_after_auto_play():
     assert not session.finished
     assert session.play_opponent_moves() == ["e5"]
     assert session.finished
+
+
+def test_last_move_and_expected_move(giuoco):
+    session = TrainingSession(giuoco, "white")
+    assert session.last_move is None
+    assert session.expected_move.uci() == "e2e4"
+    session.submit(move("e2e4"))
+    assert session.last_move.uci() == "e2e4"
+    assert session.expected_move.uci() == "e7e5"
+
+
+def test_expected_move_is_none_when_the_line_is_over():
+    variation = Variation(name="One", moves=["e4"])
+    session = TrainingSession(variation, "white")
+    session.submit(move("e2e4"))
+    assert session.finished
+    assert session.expected_move is None

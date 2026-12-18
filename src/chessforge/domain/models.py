@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+from chessforge.domain.rules import line_to_fen
+
 Result = Literal["1-0", "0-1", "1/2-1/2", "*"]
 Color = Literal["white", "black"]
 
@@ -54,6 +56,8 @@ class Variation:
             raise ValueError("Variation name cannot be empty")
         if not self.moves:
             raise ValueError("Variation must have at least one move")
+        # Raises IllegalMoveError (a ValueError) if any move cannot be played.
+        self.final_fen = line_to_fen(self.moves)
 
 
 @dataclass

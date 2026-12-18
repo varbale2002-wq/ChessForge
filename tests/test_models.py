@@ -60,3 +60,15 @@ def test_opening_keeps_idea_and_variations():
 def test_variation_needs_moves():
     with pytest.raises(ValueError):
         Variation(name="Empty", moves=[])
+
+
+def test_variation_with_illegal_move_rejected():
+    with pytest.raises(ValueError):
+        Variation(name="Broken", moves=["e4", "e5", "Qh9"])
+
+
+def test_variation_knows_final_position():
+    variation = Variation(name="Open Game", moves=["e4", "e5"])
+    assert variation.final_fen == (
+        "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    )

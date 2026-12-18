@@ -38,3 +38,10 @@ def test_garbage_move_rejected():
 def test_castling_works():
     board = play_line(["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "O-O"])
     assert board.piece_at(6) is not None  # g1 now holds the king
+
+
+def test_format_moves_adds_move_numbers():
+    from chessforge.domain.rules import format_moves
+
+    assert format_moves(["e4", "e5", "Nf3"]) == "1. e4 e5 2. Nf3"
+    assert format_moves([]) == ""

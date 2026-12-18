@@ -30,3 +30,14 @@ def play_line(moves: list[str], start_fen: str | None = None) -> chess.Board:
 def line_to_fen(moves: list[str], start_fen: str | None = None) -> str:
     """Return the FEN of the position after the given line."""
     return play_line(moves, start_fen).fen()
+
+
+def format_moves(moves: list[str]) -> str:
+    """Format SAN moves with move numbers: ['e4', 'e5', 'Nf3'] -> '1. e4 e5 2. Nf3'."""
+    parts = []
+    for index, san in enumerate(moves):
+        if index % 2 == 0:
+            parts.append(f"{index // 2 + 1}. {san}")
+        else:
+            parts.append(san)
+    return " ".join(parts)

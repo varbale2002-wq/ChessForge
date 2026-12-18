@@ -2,7 +2,7 @@
 
 from chessforge.domain.models import Opening
 from chessforge.infrastructure.database import OpeningRepository
-from chessforge.modules.sample_openings import italian_game
+from chessforge.modules.sample_openings import all_samples
 
 
 class OpeningService:
@@ -10,9 +10,11 @@ class OpeningService:
         self._repository = repository
 
     def ensure_samples(self) -> None:
-        """Put the sample opening in an empty database so the app has something to show."""
-        if not self._repository.list_names():
-            self._repository.save(italian_game())
+        """Add sample openings that are missing, so the app always has something to show."""
+        existing = set(self._repository.list_names())
+        for opening in all_samples():
+            if opening.name not in existing:
+                self._repository.save(opening)
 
     def list_names(self) -> list[str]:
         return self._repository.list_names()

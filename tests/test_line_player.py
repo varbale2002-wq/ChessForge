@@ -50,7 +50,9 @@ def test_explanation_shows_note_of_current_move():
 
 
 def test_explanation_for_move_without_note():
-    variation = italian_game().variations[1]
+    from chessforge.domain.models import Variation
+
+    variation = Variation(name="Qeydsiz", moves=["e4", "e5"])
     assert "izah hələ yazılmayıb" in explanation_html(variation, 1)
 
 

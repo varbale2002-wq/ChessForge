@@ -45,8 +45,14 @@ def explanation_html(variation: Variation | None, current: int) -> str:
     index = current - 1
     label = escape(move_label(index, variation.moves[index]))
     note = variation.notes[index]
-    body = escape(note) if note else "<i>Bu gediş üçün izah hələ yazılmayıb.</i>"
-    return f"<h3>{label}</h3><p>{body}</p>"
+    extra = ""
+    if note:
+        body = escape(note)
+    else:
+        body = "<i>Bu gediş üçün izah hələ yazılmayıb.</i>"
+        if variation.idea:
+            extra = f"<p><b>Xəttin ideyası:</b> {escape(variation.idea)}</p>"
+    return f"<h3>{label}</h3><p>{body}</p>{extra}"
 
 
 class LinePlayer(QWidget):

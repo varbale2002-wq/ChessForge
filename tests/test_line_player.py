@@ -70,3 +70,12 @@ def test_moves_html_highlights_only_current_move():
     assert html.count("background-color") == 1
     assert "1." in html
     assert "2." in html
+
+
+def test_explanation_without_note_shows_line_idea():
+    from chessforge.domain.models import Variation
+
+    variation = Variation(name="Q", moves=["e4", "e5"], idea="Mərkəz planı")
+    html = explanation_html(variation, 1)
+    assert "izah hələ yazılmayıb" in html
+    assert "Mərkəz planı" in html

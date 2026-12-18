@@ -1,8 +1,11 @@
 """Application service for working with openings. The UI talks to this, not to the database."""
 
+from pathlib import Path
+
 from chessforge.domain.models import Opening
 from chessforge.infrastructure.database import OpeningRepository
 from chessforge.modules.sample_openings import all_samples
+from chessforge.services.repertoire_import import ImportReport, import_openings, load_openings
 
 
 class OpeningService:
@@ -21,3 +24,7 @@ class OpeningService:
 
     def get_opening(self, name: str) -> Opening | None:
         return self._repository.get(name)
+
+    def import_repertoire(self, path: Path) -> ImportReport:
+        """Add openings and lines from a repertoire file; existing work is never overwritten."""
+        return import_openings(self._repository, load_openings(path))

@@ -5,11 +5,15 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
-LIGHT_SQUARE = QColor("#f0d9b5")
-DARK_SQUARE = QColor("#b58863")
+LIGHT_SQUARE = QColor("#ebecd0")
+DARK_SQUARE = QColor("#739552")
+LAST_MOVE = QColor(255, 214, 64, 130)
+FRAME = QColor("#3b3b3b")
 WHITE_PIECE = QColor("#ffffff")
-BLACK_PIECE = QColor("#1a1a1a")
+BLACK_PIECE = QColor("#222222")
 OUTLINE = QColor("#000000")
+SHADOW = QColor(0, 0, 0, 70)
+MARGIN = 8
 
 # Filled glyphs for both colors; the color comes from how we paint them.
 GLYPHS = {
@@ -36,7 +40,8 @@ class BoardWidget(QWidget):
         super().__init__(parent)
         self._board = chess.Board()
         self._flipped = False
-        self.setMinimumSize(280, 280)
+        self._highlight: tuple[int, ...] = ()
+        self.setMinimumSize(400, 400)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
     def set_fen(self, fen: str) -> None:
@@ -49,19 +54,24 @@ class BoardWidget(QWidget):
         self._flipped = flipped
         self.update()
 
+    def set_highlight(self, *squares: int) -> None:
+        """Highlight squares (used for the last move). Call with no arguments to clear."""
+        self._highlight = squares
+        self.update()
+
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-        side = min(self.width(), self.height())
+        side = min(self.width(), self.height()) - 2 * MARGIN
         cell = side / 8
         left = (self.width() - side) / 2
         top = (self.height() - side) / 2
 
         piece_font = QFont("DejaVu Sans")
-        piece_font.setPixelSize(int(cell * 0.75))
+        piece_font.setPixelSize(int(cell * 0.8))
         label_font = QFont()
-        label_font.setPixelSize(max(9, int(cell * 0.16)))
+        label_font.setPixelSize(max(9, int(cell * 0.17)))
         label_font.setBold(True)
 
         for square in chess.SQUARES:
@@ -69,6 +79,9 @@ class BoardWidget(QWidget):
             rect = QRectF(left + col * cell, top + row * cell, cell, cell)
             is_light = (chess.square_file(square) + chess.square_rank(square)) % 2 == 1
             painter.fillRect(rect, LIGHT_SQUARE if is_light else DARK_SQUARE)
+
+            if square in self._highlight:
+                painter.fillRect(rect, LAST_MOVE)
 
             # Coordinates: ranks on the left column, files on the bottom row.
             painter.setFont(label_font)
@@ -86,6 +99,11 @@ class BoardWidget(QWidget):
                     chess.FILE_NAMES[chess.square_file(square)],
                 )
 
+        # Frame around the whole board.
+        painter.setPen(QPen(FRAME, 2))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRect(QRectF(left - 1, top - 1, side + 2, side + 2))
+
         for square, piece in self._board.piece_map().items():
             col, row = board_cell(square, self._flipped)
             rect = QRectF(left + col * cell, top + row * cell, cell, cell)
@@ -97,6 +115,13 @@ class BoardWidget(QWidget):
                 rect.center().x() - bounds.center().x(),
                 rect.center().y() - bounds.center().y(),
             )
+
+            shadow = QPainterPath(path)
+            shadow.translate(cell * 0.02, cell * 0.03)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(SHADOW)
+            painter.drawPath(shadow)
+
             painter.setPen(QPen(OUTLINE, max(1.0, cell * 0.025)))
             painter.setBrush(WHITE_PIECE if piece.color == chess.WHITE else BLACK_PIECE)
             painter.drawPath(path)

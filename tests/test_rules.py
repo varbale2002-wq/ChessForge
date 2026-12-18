@@ -70,3 +70,17 @@ def test_move_label_for_white_and_black():
     assert move_label(0, "e4") == "1. e4"
     assert move_label(1, "e5") == "1... e5"
     assert move_label(4, "Bc4") == "3. Bc4"
+
+
+def test_line_moves_returns_real_moves():
+    from chessforge.domain.rules import line_moves
+
+    moves = line_moves(["e4", "e5"])
+    assert [move.uci() for move in moves] == ["e2e4", "e7e5"]
+
+
+def test_line_moves_rejects_illegal_move():
+    from chessforge.domain.rules import line_moves
+
+    with pytest.raises(IllegalMoveError):
+        line_moves(["e4", "Qh9"])

@@ -70,8 +70,9 @@ class OpeningsPage(QWidget):
         splitter.addWidget(self._player)
         splitter.addWidget(self._details)
         splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 3)
+        splitter.setStretchFactor(1, 6)
         splitter.setStretchFactor(2, 2)
+        splitter.setSizes([200, 850, 300])
 
         layout = QHBoxLayout(self)
         layout.addWidget(splitter)
@@ -110,7 +111,7 @@ class MainWindow(QMainWindow):
     def __init__(self, opening_service: OpeningService) -> None:
         super().__init__()
         self.setWindowTitle("ChessForge")
-        self.resize(1300, 750)
+        self.resize(1500, 850)
 
         self._sidebar = QListWidget()
         self._sidebar.setFixedWidth(180)

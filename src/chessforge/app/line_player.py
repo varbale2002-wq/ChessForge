@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
 
 from chessforge.app.board_widget import BoardWidget
 from chessforge.domain.models import Variation
-from chessforge.domain.rules import move_label, positions_along_line
+from chessforge.domain.rules import line_moves, move_label, positions_along_line
 
 HIGHLIGHT = "background-color:#ffd54f; color:#000000;"
 
@@ -54,6 +54,7 @@ class LinePlayer(QWidget):
         super().__init__(parent)
         self._variation: Variation | None = None
         self._fens: list[str] = [chess.STARTING_FEN]
+        self._line_moves: list[chess.Move] = []
         self._index = 0  # how many moves of the line are on the board
 
         self._board = BoardWidget()
@@ -78,7 +79,7 @@ class LinePlayer(QWidget):
             buttons.addWidget(button)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(self._board, stretch=1)
+        layout.addWidget(self._board, stretch=4)
         layout.addLayout(buttons)
         layout.addWidget(self._moves_view)
         layout.addWidget(self._note_view, stretch=1)
@@ -113,12 +114,14 @@ class LinePlayer(QWidget):
     def set_variation(self, variation: Variation, flipped: bool) -> None:
         self._variation = variation
         self._fens = positions_along_line(variation.moves)
+        self._line_moves = line_moves(variation.moves)
         self._board.set_flipped(flipped)
         self.go_to(0)
 
     def clear(self) -> None:
         self._variation = None
         self._fens = [chess.STARTING_FEN]
+        self._line_moves = []
         self._board.set_flipped(False)
         self.go_to(0)
 
@@ -128,6 +131,11 @@ class LinePlayer(QWidget):
     def go_to(self, index: int) -> None:
         self._index = max(0, min(index, self.move_count))
         self._board.set_fen(self._fens[self._index])
+        if self._index > 0:
+            last = self._line_moves[self._index - 1]
+            self._board.set_highlight(last.from_square, last.to_square)
+        else:
+            self._board.set_highlight()
         moves = self._variation.moves if self._variation else []
         self._moves_view.setHtml(moves_to_html(moves, self._index))
         self._note_view.setHtml(explanation_html(self._variation, self._index))

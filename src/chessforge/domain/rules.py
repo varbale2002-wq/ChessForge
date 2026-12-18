@@ -63,3 +63,15 @@ def move_label(index: int, san: str) -> str:
     """Label a move by its 0-based index: 0 -> '1. e4', 1 -> '1... e5'."""
     number = index // 2 + 1
     return f"{number}. {san}" if index % 2 == 0 else f"{number}... {san}"
+
+
+def line_moves(moves: list[str], start_fen: str | None = None) -> list[chess.Move]:
+    """Return the real chess.Move objects of a line (they know their from/to squares)."""
+    board = chess.Board(start_fen) if start_fen else chess.Board()
+    result = []
+    for number, san in enumerate(moves, start=1):
+        try:
+            result.append(board.push_san(san))
+        except ValueError as exc:
+            raise IllegalMoveError(san, number, board.fen()) from exc
+    return result

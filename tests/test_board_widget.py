@@ -38,3 +38,12 @@ def test_widget_paints_a_position(qapp):
     pixmap = widget.grab()
     assert not pixmap.isNull()
     assert pixmap.width() == 400
+
+
+def test_widget_accepts_and_clears_highlight(qapp):
+    widget = BoardWidget()
+    widget.resize(500, 500)
+    widget.set_highlight(chess.E2, chess.E4)
+    assert not widget.grab().isNull()
+    widget.set_highlight()
+    assert not widget.grab().isNull()

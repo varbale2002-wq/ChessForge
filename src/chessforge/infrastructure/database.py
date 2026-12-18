@@ -1,0 +1,121 @@
+"""SQLite storage for openings and their variations."""
+
+from pathlib import Path
+
+from sqlalchemy import ForeignKey, String, Text, create_engine, select
+from sqlalchemy.orm import (
+    DeclarativeBase,
+    Mapped,
+    mapped_column,
+    relationship,
+    sessionmaker,
+)
+
+from chessforge.domain.models import Opening, Variation
+
+
+def default_db_path() -> Path:
+    return Path.home() / ".local" / "share" / "chessforge" / "chessforge.db"
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class OpeningRow(Base):
+    __tablename__ = "openings"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(200), unique=True)
+    color: Mapped[str] = mapped_column(String(5))
+    eco: Mapped[str | None] = mapped_column(String(3))
+    idea: Mapped[str] = mapped_column(Text, default="")
+    variations: Mapped[list["VariationRow"]] = relationship(
+        back_populates="opening",
+        cascade="all, delete-orphan",
+        order_by="VariationRow.position",
+    )
+
+
+class VariationRow(Base):
+    __tablename__ = "variations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    opening_id: Mapped[int] = mapped_column(ForeignKey("openings.id"))
+    position: Mapped[int]  # keeps the order of lines inside an opening
+    name: Mapped[str] = mapped_column(String(200))
+    moves: Mapped[str] = mapped_column(Text)  # SAN moves separated by spaces
+    idea: Mapped[str] = mapped_column(Text, default="")
+    opening: Mapped[OpeningRow] = relationship(back_populates="variations")
+
+
+def _to_row(opening: Opening) -> OpeningRow:
+    return OpeningRow(
+        name=opening.name,
+        color=opening.color,
+        eco=opening.eco,
+        idea=opening.idea,
+        variations=[
+            VariationRow(
+                position=index,
+                name=variation.name,
+                moves=" ".join(variation.moves),
+                idea=variation.idea,
+            )
+            for index, variation in enumerate(opening.variations)
+        ],
+    )
+
+
+def _to_domain(row: OpeningRow) -> Opening:
+    opening = Opening(name=row.name, color=row.color, eco=row.eco, idea=row.idea)
+    for variation in row.variations:
+        opening.add_variation(
+            Variation(
+                name=variation.name,
+                moves=variation.moves.split(),
+                idea=variation.idea,
+            )
+        )
+    return opening
+
+
+class OpeningRepository:
+    """Saves and loads openings. With no path, uses a throwaway in-memory database."""
+
+    def __init__(self, db_path: Path | str | None = None) -> None:
+        if db_path is None:
+            url = "sqlite://"
+        else:
+            path = Path(db_path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            url = f"sqlite:///{path}"
+        self._engine = create_engine(url)
+        Base.metadata.create_all(self._engine)
+        self._sessions = sessionmaker(self._engine)
+
+    def save(self, opening: Opening) -> None:
+        """Insert the opening, or replace the stored one with the same name."""
+        with self._sessions.begin() as session:
+            existing = session.scalar(select(OpeningRow).where(OpeningRow.name == opening.name))
+            if existing is not None:
+                session.delete(existing)
+                session.flush()
+            session.add(_to_row(opening))
+
+    def get(self, name: str) -> Opening | None:
+        with self._sessions() as session:
+            row = session.scalar(select(OpeningRow).where(OpeningRow.name == name))
+            return _to_domain(row) if row is not None else None
+
+    def list_names(self) -> list[str]:
+        with self._sessions() as session:
+            return list(session.scalars(select(OpeningRow.name).order_by(OpeningRow.name)))
+
+    def delete(self, name: str) -> bool:
+        with self._sessions.begin() as session:
+            row = session.scalar(select(OpeningRow).where(OpeningRow.name == name))
+            if row is None:
+                return False
+            session.delete(row)
+            return True

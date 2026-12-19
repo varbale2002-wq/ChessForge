@@ -17,9 +17,11 @@ from PySide6.QtWidgets import (
 
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
+from chessforge.app.tactics_page import TacticsPage
 from chessforge.app.training_page import TrainingPage
 from chessforge.domain.models import Opening
 from chessforge.domain.rules import format_moves
+from chessforge.infrastructure.tactics_db import TacticRepository
 from chessforge.services.openings import OpeningService
 
 
@@ -127,7 +129,11 @@ class OpeningsPage(QWidget):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, opening_service: OpeningService) -> None:
+    def __init__(
+        self,
+        opening_service: OpeningService,
+        tactic_repository: TacticRepository | None = None,
+    ) -> None:
         super().__init__()
         self.setWindowTitle("ChessForge")
         self.resize(1500, 850)
@@ -139,6 +145,7 @@ class MainWindow(QMainWindow):
         self._openings_page = OpeningsPage(opening_service)
         self._editor_page = OpeningEditorPage(opening_service)
         self._training_page = TrainingPage(opening_service)
+        self._tactics_page = TacticsPage(tactic_repository or TacticRepository())
         self._editor_page.opening_changed.connect(self._openings_page.reload)
         self._editor_page.opening_changed.connect(self._training_page.reload)
 
@@ -147,6 +154,7 @@ class MainWindow(QMainWindow):
             ("Açılışlar", self._openings_page),
             ("Redaktor", self._editor_page),
             ("Təlim", self._training_page),
+            ("Taktika", self._tactics_page),
             ("Analiz", PlaceholderPage("Analiz")),
         ]
         for title, page in sections:

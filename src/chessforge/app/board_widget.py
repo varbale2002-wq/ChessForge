@@ -105,9 +105,12 @@ class BoardWidget(QWidget):
 
     def _find_move(self, from_square: int, to_square: int) -> chess.Move | None:
         for move in self._board.legal_moves:
-            if move.from_square == from_square and move.to_square == to_square:
-                if move.promotion in (None, chess.QUEEN):  # promotions: always a queen
-                    return move
+            if (
+                move.from_square == from_square
+                and move.to_square == to_square
+                and move.promotion in (None, chess.QUEEN)  # promotions: always a queen
+            ):
+                return move
         return None
 
     def _legal_targets(self) -> set[int]:

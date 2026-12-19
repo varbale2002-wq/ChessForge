@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+import chess
+
 from chessforge.domain.rules import line_to_fen
 
 Result = Literal["1-0", "0-1", "1/2-1/2", "*"]
@@ -51,6 +53,8 @@ class Variation:
     moves: list[str]  # SAN moves, e.g. ["e4", "e5", "Nf3"]
     idea: str = ""
     notes: list[str] = field(default_factory=list)  # notes[i] explains moves[i]
+    # mistakes[i][san] explains why `san` is a bad alternative to moves[i]
+    mistakes: dict[int, dict[str, str]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not self.name.strip():
@@ -62,6 +66,21 @@ class Variation:
         self.notes = self.notes + [""] * (len(self.moves) - len(self.notes))
         # Raises IllegalMoveError (a ValueError) if any move cannot be played.
         self.final_fen = line_to_fen(self.moves)
+        self._validate_mistakes()
+
+    def _validate_mistakes(self) -> None:
+        for index in self.mistakes:
+            if not 0 <= index < len(self.moves):
+                raise ValueError(f"Mistake index out of range: {index}")
+        board = chess.Board()
+        for index, line_san in enumerate(self.moves):
+            for wrong_san, why in self.mistakes.get(index, {}).items():
+                if wrong_san == line_san:
+                    raise ValueError(f"{wrong_san} is the line move at {index}")
+                if not why.strip():
+                    raise ValueError(f"Empty mistake note for {wrong_san}")
+                board.parse_san(wrong_san)  # ValueError if not legal here
+            board.push_san(line_san)
 
 
 @dataclass

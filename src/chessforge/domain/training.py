@@ -20,6 +20,7 @@ class TrainingResult:
     played_san: str
     correct_san: str
     explanation: str  # the note of the correct move (may be empty)
+    mistake_note: str = ""  # why the played move is wrong, if known
 
 
 class TrainingSession:
@@ -101,4 +102,9 @@ class TrainingSession:
             return TrainingResult("correct", correct_san, correct_san, explanation)
 
         self.mistakes += 1
-        return TrainingResult("wrong", self._board.san(move), correct_san, explanation)
+        played_san = self._board.san(move)
+        known = self._variation.mistakes.get(self._index, {})
+        mistake_note = known.get(played_san, "")
+        return TrainingResult(
+            "wrong", played_san, correct_san, explanation, mistake_note
+        )

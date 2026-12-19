@@ -1,11 +1,25 @@
 """Tactics page: the 13 motifs with how many positions each one has."""
 
 from html import escape
+from pathlib import Path
 
-from PySide6.QtWidgets import QHBoxLayout, QListWidget, QTextBrowser, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QApplication,
+    QFileDialog,
+    QHBoxLayout,
+    QInputDialog,
+    QListWidget,
+    QMessageBox,
+    QPushButton,
+    QTextBrowser,
+    QVBoxLayout,
+    QWidget,
+)
 
 from chessforge.domain.tactics import LEVELS, THEMES
 from chessforge.infrastructure.tactics_db import TacticRepository
+from chessforge.services.tactics_import import TacticImportReport, import_file
 
 
 class TacticsPage(QWidget):
@@ -17,11 +31,55 @@ class TacticsPage(QWidget):
         self._details = QTextBrowser()
 
         layout = QHBoxLayout(self)
-        layout.addWidget(self._list)
+        self._import_button = QPushButton("Import...")
+        self._import_button.clicked.connect(self._choose_file)
+        left = QWidget()
+        left.setFixedWidth(300)
+        left_layout = QVBoxLayout(left)
+        left_layout.setContentsMargins(0, 0, 0, 0)
+        left_layout.addWidget(self._list)
+        left_layout.addWidget(self._import_button)
+        layout.addWidget(left)
         layout.addWidget(self._details, stretch=1)
 
         self._list.currentRowChanged.connect(self._show)
         self.reload()
+
+    def import_path(self, path: Path, limit_per_theme: int = 200) -> TacticImportReport:
+        """Import a file into the database and refresh the counts."""
+        report = import_file(self._repository, path, limit_per_theme=limit_per_theme)
+        self.reload()
+        return report
+
+    def _choose_file(self) -> None:
+        name, _ = QFileDialog.getOpenFileName(
+            self, "Taktika faylını seç", "", "Taktika faylları (*.pgn *.csv *.txt *.fen)"
+        )
+        if not name:
+            return
+        path = Path(name)
+        limit = 200
+        if path.suffix.lower() == ".csv":
+            limit, ok = QInputDialog.getInt(
+                self,
+                "Lichess CSV",
+                "Hər mövzudan maksimum neçə mövqe əlavə olunsun?",
+                200,
+                1,
+                100000,
+            )
+            if not ok:
+                return
+
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            report = self.import_path(path, limit)
+        except (OSError, ValueError) as error:
+            QMessageBox.warning(self, "Import", f"Xəta: {error}")
+            return
+        finally:
+            QApplication.restoreOverrideCursor()
+        QMessageBox.information(self, "Import", report.summary())
 
     def reload(self) -> None:
         """Re-read the counts from the database and keep the selected row."""

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from sqlalchemy import ForeignKey, String, Text, create_engine, select
+from sqlalchemy import ForeignKey, String, Text, create_engine, inspect, select, text
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
@@ -48,6 +48,8 @@ class VariationRow(Base):
     moves: Mapped[str] = mapped_column(Text)  # SAN moves separated by spaces
     idea: Mapped[str] = mapped_column(Text, default="")
     notes: Mapped[str] = mapped_column(Text, default="[]")  # JSON list of strings
+    # JSON object: {"move index": {"wrong san": "why it is wrong"}}
+    mistakes: Mapped[str] = mapped_column(Text, default="{}")
     opening: Mapped[OpeningRow] = relationship(back_populates="variations")
 
 
@@ -74,6 +76,10 @@ def _to_row(opening: Opening) -> OpeningRow:
                 moves=" ".join(variation.moves),
                 idea=variation.idea,
                 notes=json.dumps(variation.notes, ensure_ascii=False),
+                mistakes=json.dumps(
+                    {str(i): notes for i, notes in variation.mistakes.items()},
+                    ensure_ascii=False,
+                ),
             )
             for index, variation in enumerate(opening.variations)
         ],
@@ -89,6 +95,10 @@ def _to_domain(row: OpeningRow) -> Opening:
                 moves=variation.moves.split(),
                 idea=variation.idea,
                 notes=json.loads(variation.notes),
+                mistakes={
+                    int(i): notes
+                    for i, notes in json.loads(variation.mistakes or "{}").items()
+                },
             )
         )
     return opening
@@ -106,7 +116,17 @@ class OpeningRepository:
             url = f"sqlite:///{path}"
         self._engine = create_engine(url)
         Base.metadata.create_all(self._engine)
+        self._add_missing_columns()
         self._sessions = sessionmaker(self._engine)
+
+    def _add_missing_columns(self) -> None:
+        """Databases made by older versions lack newer columns; add them in place."""
+        columns = {column["name"] for column in inspect(self._engine).get_columns("variations")}
+        if "mistakes" not in columns:
+            with self._engine.begin() as connection:
+                connection.execute(
+                    text("ALTER TABLE variations ADD COLUMN mistakes TEXT NOT NULL DEFAULT '{}'")
+                )
 
     def save(self, opening: Opening) -> None:
         """Insert the opening, or replace the stored one with the same name."""

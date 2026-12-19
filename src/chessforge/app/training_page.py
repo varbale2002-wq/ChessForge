@@ -38,6 +38,11 @@ def feedback_html(result: TrainingResult, variation: Variation) -> str:
     else:
         detail_label, detail = "Xəttin ideyası", variation.idea
     detail_html = f"<p><b>{detail_label}:</b> {escape(detail)}</p>" if detail else ""
+    mistake_html = (
+        f"<p><b>Niyə səhvdir:</b> {escape(result.mistake_note)}</p>"
+        if result.mistake_note
+        else ""
+    )
 
     if result.outcome == "correct":
         return (
@@ -45,6 +50,7 @@ def feedback_html(result: TrainingResult, variation: Variation) -> str:
         )
     return (
         f'<h3 style="color:#c62828">Səhv: {escape(result.played_san)}</h3>'
+        f"{mistake_html}"
         f"<p>Bu xəttdə düzgün gediş: <b>{escape(result.correct_san)}</b> "
         "(taxtada sarı ilə göstərilib).</p>"
         + detail_html

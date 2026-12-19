@@ -51,6 +51,16 @@ class VariationRow(Base):
     opening: Mapped[OpeningRow] = relationship(back_populates="variations")
 
 
+class DismissedRow(Base):
+    """A seed opening (moves == "") or seed line the user removed; never re-added."""
+
+    __tablename__ = "dismissed"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    opening_name: Mapped[str] = mapped_column(String(200))
+    moves: Mapped[str] = mapped_column(Text, default="")  # SAN moves, or "" for the opening
+
+
 def _to_row(opening: Opening) -> OpeningRow:
     return OpeningRow(
         name=opening.name,
@@ -123,3 +133,34 @@ class OpeningRepository:
                 return False
             session.delete(row)
             return True
+
+
+    def dismiss(self, opening_name: str, moves: list[str] | None = None) -> None:
+        """Remember that an opening (or one of its lines) was removed by the user."""
+        key = " ".join(moves) if moves else ""
+        with self._sessions.begin() as session:
+            exists = session.scalar(
+                select(DismissedRow).where(
+                    DismissedRow.opening_name == opening_name, DismissedRow.moves == key
+                )
+            )
+            if exists is None:
+                session.add(DismissedRow(opening_name=opening_name, moves=key))
+
+    def is_opening_dismissed(self, name: str) -> bool:
+        with self._sessions() as session:
+            row = session.scalar(
+                select(DismissedRow).where(
+                    DismissedRow.opening_name == name, DismissedRow.moves == ""
+                )
+            )
+            return row is not None
+
+    def dismissed_lines(self, name: str) -> list[list[str]]:
+        with self._sessions() as session:
+            rows = session.scalars(
+                select(DismissedRow.moves).where(
+                    DismissedRow.opening_name == name, DismissedRow.moves != ""
+                )
+            )
+            return [row.split() for row in rows]

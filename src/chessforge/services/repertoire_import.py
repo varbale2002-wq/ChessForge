@@ -45,7 +45,7 @@ def load_openings(path: Path) -> list[Opening]:
     return openings
 
 
-def _same_line(a: list[str], b: list[str]) -> bool:
+def same_line(a: list[str], b: list[str]) -> bool:
     """True if one line is the beginning of the other (or they are equal)."""
     shared = min(len(a), len(b))
     return a[:shared] == b[:shared]
@@ -55,6 +55,10 @@ def import_openings(repository: OpeningRepository, openings: list[Opening]) -> I
     report = ImportReport()
     for incoming in openings:
         name = ALIASES.get(incoming.name, incoming.name)
+        if repository.is_opening_dismissed(name):
+            report.skipped_variations += len(incoming.variations)
+            continue
+        dismissed = repository.dismissed_lines(name)
         existing = repository.get(name)
 
         if existing is None:
@@ -66,7 +70,9 @@ def import_openings(repository: OpeningRepository, openings: list[Opening]) -> I
 
         changed = False
         for variation in incoming.variations:
-            if any(_same_line(old.moves, variation.moves) for old in existing.variations):
+            if any(same_line(old, variation.moves) for old in dismissed) or any(
+                same_line(old.moves, variation.moves) for old in existing.variations
+            ):
                 report.skipped_variations += 1
                 continue
             existing.add_variation(variation)

@@ -8,10 +8,19 @@ import chess
 
 
 class LineEditor:
-    def __init__(self, moves: list[str] | None = None, notes: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        moves: list[str] | None = None,
+        notes: list[str] | None = None,
+        mistakes: dict[int, dict[str, str]] | None = None,
+    ) -> None:
         self.moves: list[str] = list(moves or [])
         padded = list(notes or []) + [""] * len(self.moves)
         self.notes: list[str] = padded[: len(self.moves)]
+        # mistakes[i][san] = why `san` is wrong instead of moves[i]
+        self.mistakes: dict[int, dict[str, str]] = {
+            index: dict(wrong) for index, wrong in (mistakes or {}).items()
+        }
         board = chess.Board()
         for san in self.moves:
             board.push_san(san)  # ValueError if a move is illegal
@@ -55,6 +64,7 @@ class LineEditor:
         else:
             del self.moves[self.index :]
             del self.notes[self.index :]
+            self._drop_mistakes_from(self.index)
             self.moves.append(san)
             self.notes.append("")
             self.index += 1
@@ -66,8 +76,42 @@ class LineEditor:
             return
         del self.moves[self.index - 1 :]
         del self.notes[self.index - 1 :]
+        self._drop_mistakes_from(self.index - 1)
         self.index -= 1
         self._rebuild()
+
+    def _drop_mistakes_from(self, move_index: int) -> None:
+        for key in [k for k in self.mistakes if k >= move_index]:
+            del self.mistakes[key]
+
+    @property
+    def can_add_mistake(self) -> bool:
+        return self.index < len(self.moves)
+
+    @property
+    def mistakes_at_cursor(self) -> dict[str, str]:
+        """Wrong alternatives to the next line move (empty at the end of the line)."""
+        return self.mistakes.get(self.index, {}) if self.can_add_mistake else {}
+
+    def add_mistake(self, move: chess.Move) -> str:
+        """Mark `move` as a wrong alternative to the next line move; returns its SAN."""
+        if not self.can_add_mistake:
+            raise ValueError("Bu mövqedə xəttin növbəti gedişi yoxdur")
+        san = self._board.san(move)  # ValueError if illegal
+        if san == self.moves[self.index]:
+            raise ValueError("Bu xəttin düzgün gedişidir, səhv ola bilməz")
+        self.mistakes.setdefault(self.index, {}).setdefault(san, "")
+        return san
+
+    def set_mistake_note(self, san: str, text: str) -> None:
+        if san in self.mistakes_at_cursor:
+            self.mistakes[self.index][san] = text
+
+    def delete_mistake(self, san: str) -> None:
+        bucket = self.mistakes.get(self.index, {})
+        bucket.pop(san, None)
+        if not bucket:
+            self.mistakes.pop(self.index, None)
 
     def set_note(self, move_index: int, text: str) -> None:
         self.notes[move_index] = text

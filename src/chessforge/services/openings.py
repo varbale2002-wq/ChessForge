@@ -28,3 +28,27 @@ class OpeningService:
     def import_repertoire(self, path: Path) -> ImportReport:
         """Add openings and lines from a repertoire file; existing work is never overwritten."""
         return import_openings(self._repository, load_openings(path))
+
+    def create_opening(
+        self, name: str, color: str, eco: str | None = None, idea: str = ""
+    ) -> Opening:
+        """Create and store a new empty opening. Raises ValueError if the name is taken."""
+        name = name.strip()
+        if self._repository.get(name) is not None:
+            raise ValueError(f"Bu adda açılış artıq var: {name}")
+        opening = Opening(name=name, color=color, eco=eco, idea=idea)
+        self._repository.save(opening)
+        return opening
+
+    def save_opening(self, opening: Opening, original_name: str | None = None) -> None:
+        """Save an edited opening. Pass original_name when the opening was renamed."""
+        if original_name is not None and original_name != opening.name:
+            if self._repository.get(opening.name) is not None:
+                raise ValueError(f"Bu adda açılış artıq var: {opening.name}")
+            self._repository.save(opening)
+            self._repository.delete(original_name)
+        else:
+            self._repository.save(opening)
+
+    def delete_opening(self, name: str) -> bool:
+        return self._repository.delete(name)

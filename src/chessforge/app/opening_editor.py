@@ -11,10 +11,12 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
+from chessforge.app.variation_editor import VariationEditor
 from chessforge.domain.models import Opening
 from chessforge.services.openings import OpeningService
 
@@ -85,7 +87,13 @@ class OpeningEditorPage(QWidget):
         left_widget.setLayout(left)
         left_widget.setFixedWidth(240)
         layout.addWidget(left_widget)
-        layout.addLayout(right, stretch=1)
+        details = QWidget()
+        details.setLayout(right)
+        self._variation_editor = VariationEditor(service)
+        self._tabs = QTabWidget()
+        self._tabs.addTab(details, "Açılış")
+        self._tabs.addTab(self._variation_editor, "Variantlar")
+        layout.addWidget(self._tabs, stretch=1)
 
         self._list.currentTextChanged.connect(self._load)
         self._new_button.clicked.connect(self._new_opening)
@@ -128,6 +136,7 @@ class OpeningEditorPage(QWidget):
         self._eco.setText(opening.eco or "" if opening else "")
         self._idea.setPlainText(opening.idea if opening else "")
         self._status.setText("")
+        self._variation_editor.set_opening(opening)
         self._set_enabled()
 
     # ----- actions -----
@@ -149,6 +158,7 @@ class OpeningEditorPage(QWidget):
         if self._current is None:
             return
         try:
+            self._variation_editor.commit()
             updated = apply_form(
                 self._current,
                 self._name.text(),

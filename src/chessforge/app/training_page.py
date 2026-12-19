@@ -146,6 +146,23 @@ class TrainingPage(QWidget):
     def select_line(self, row: int) -> None:
         self._lines_list.setCurrentRow(row)
 
+    def reload(self) -> None:
+        """Re-read the openings after an edit. A running training is not touched."""
+        name = self._opening.name if self._opening else None
+        row = self._lines_list.currentRow()
+        self._openings_list.blockSignals(True)
+        self._openings_list.clear()
+        self._openings_list.addItems(self._service.list_names())
+        self._openings_list.blockSignals(False)
+
+        names = [self._openings_list.item(i).text() for i in range(self._openings_list.count())]
+        if name in names:
+            self._openings_list.setCurrentRow(names.index(name))  # rebuilds the lines list
+            if 0 <= row < self._lines_list.count():
+                self._lines_list.setCurrentRow(row)
+        else:
+            self._opening_chosen("")
+
     # ----- choosing -----
 
     def _opening_chosen(self, name: str) -> None:

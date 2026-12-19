@@ -86,6 +86,23 @@ class OpeningsPage(QWidget):
         if self._openings_list.count() > 0:
             self._openings_list.setCurrentRow(0)
 
+    def reload(self) -> None:
+        """Re-read the openings from the database and keep the current selection."""
+        name = self._opening.name if self._opening else None
+        row = self._variations_list.currentRow()
+        self._openings_list.blockSignals(True)
+        self._openings_list.clear()
+        self._openings_list.addItems(self._service.list_names())
+        self._openings_list.blockSignals(False)
+
+        names = [self._openings_list.item(i).text() for i in range(self._openings_list.count())]
+        if not names:
+            self._show_opening("")
+            return
+        self._openings_list.setCurrentRow(names.index(name) if name in names else 0)
+        if 0 <= row < self._variations_list.count():
+            self._variations_list.setCurrentRow(row)
+
     def _show_opening(self, name: str) -> None:
         self._opening = self._service.get_opening(name)
         self._variations_list.clear()
@@ -119,11 +136,17 @@ class MainWindow(QMainWindow):
         self._sidebar.setFixedWidth(180)
         self._pages = QStackedWidget()
 
+        self._openings_page = OpeningsPage(opening_service)
+        self._editor_page = OpeningEditorPage(opening_service)
+        self._training_page = TrainingPage(opening_service)
+        self._editor_page.opening_changed.connect(self._openings_page.reload)
+        self._editor_page.opening_changed.connect(self._training_page.reload)
+
         sections: list[tuple[str, QWidget]] = [
             ("Dashboard", PlaceholderPage("Dashboard")),
-            ("Açılışlar", OpeningsPage(opening_service)),
-            ("Redaktor", OpeningEditorPage(opening_service)),
-            ("Təlim", TrainingPage(opening_service)),
+            ("Açılışlar", self._openings_page),
+            ("Redaktor", self._editor_page),
+            ("Təlim", self._training_page),
             ("Analiz", PlaceholderPage("Analiz")),
         ]
         for title, page in sections:

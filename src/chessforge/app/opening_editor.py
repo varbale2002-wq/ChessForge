@@ -99,6 +99,7 @@ class OpeningEditorPage(QWidget):
         self._new_button.clicked.connect(self._new_opening)
         self._delete_button.clicked.connect(self._delete_opening)
         self._save_button.clicked.connect(self._save)
+        self._variation_editor.saved.connect(self.opening_changed)
 
         self.refresh()
 

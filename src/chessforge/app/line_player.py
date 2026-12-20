@@ -13,8 +13,10 @@ from PySide6.QtWidgets import (
 )
 
 from chessforge.app.board_widget import BoardWidget
+from chessforge.app.sound_service import get_sound_service
 from chessforge.domain.models import Variation
 from chessforge.domain.rules import line_moves, move_label, positions_along_line
+from chessforge.domain.sounds import sound_for_move
 
 HIGHLIGHT = "background-color:#ffd54f; color:#000000;"
 
@@ -132,7 +134,15 @@ class LinePlayer(QWidget):
         self.go_to(0)
 
     def step(self, delta: int) -> None:
+        before = self._index
         self.go_to(self._index + delta)
+        if delta == 1 and self._index == before + 1:
+            self._play_move_sound()
+
+    def _play_move_sound(self) -> None:
+        board = chess.Board(self._fens[self._index - 1])
+        move = self._line_moves[self._index - 1]
+        get_sound_service().play(sound_for_move(board, move))
 
     def go_to(self, index: int) -> None:
         self._index = max(0, min(index, self.move_count))

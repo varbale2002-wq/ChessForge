@@ -145,6 +145,16 @@ class TacticRepository:
         with self._sessions() as session:
             return [_to_domain(row) for row in session.scalars(query)]
 
+    def find_random(
+        self, theme: str | None = None, level: int | None = None, limit: int | None = None
+    ) -> list[TacticPosition]:
+        """Random positions (in random order) of a theme and level."""
+        query = select(TacticRow).where(*self._filters(theme, level)).order_by(func.random())
+        if limit is not None:
+            query = query.limit(limit)
+        with self._sessions() as session:
+            return [_to_domain(row) for row in session.scalars(query)]
+
     def ids(self, theme: str | None = None, level: int | None = None) -> list[int]:
         query = select(TacticRow.id).where(*self._filters(theme, level)).order_by(TacticRow.id)
         with self._sessions() as session:

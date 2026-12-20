@@ -6,6 +6,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -44,6 +45,8 @@ class TacticsPage(QWidget):
         self._count_spin = QSpinBox()
         self._count_spin.setRange(1, 5000)
         self._count_spin.setValue(DEFAULT_SET_SIZE)
+        self._random_check = QCheckBox("Təsadüfi sıra")
+        self._random_check.setChecked(True)
         self._start_button = QPushButton("Həll etməyə başla")
         self._solve_view = TacticSolveView(opponent_delay_ms)
 
@@ -59,6 +62,7 @@ class TacticsPage(QWidget):
         controls.addWidget(self._level_combo)
         controls.addWidget(QLabel("Mövqe sayı"))
         controls.addWidget(self._count_spin)
+        controls.addWidget(self._random_check)
         controls.addStretch(1)
         controls.addWidget(self._start_button)
         browse = QWidget()
@@ -96,8 +100,10 @@ class TacticsPage(QWidget):
         return None if row <= 0 else THEMES[row - 1].key
 
     def start_solving(self) -> bool:
-        """Solve the first N positions of the chosen theme and level, in database order."""
-        positions = self._repository.find(
+        """Solve N positions of the chosen theme and level, random or in database order."""
+        repository = self._repository
+        find = repository.find_random if self._random_check.isChecked() else repository.find
+        positions = find(
             theme=self._selected_theme(),
             level=self._level_combo.currentData(),
             limit=self._count_spin.value(),

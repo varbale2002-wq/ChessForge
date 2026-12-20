@@ -40,6 +40,7 @@ def test_start_without_positions_shows_a_message(qapp, messages):
 
 def test_start_solves_the_positions_in_database_order(qapp, messages):
     page = make_page(pos("e2e4"), pos("d2d4"), pos("c2c4"))
+    page._random_check.setChecked(False)
     assert page.start_solving() is True
     assert page.showing_solver
     run = page.solve_view.run

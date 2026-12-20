@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from chessforge.app.free_board_page import FreeBoardPage
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
 from chessforge.app.tactics_page import TacticsPage
@@ -146,11 +147,12 @@ class MainWindow(QMainWindow):
         self._editor_page = OpeningEditorPage(opening_service)
         self._training_page = TrainingPage(opening_service)
         self._tactics_page = TacticsPage(tactic_repository or TacticRepository())
+        self._free_board_page = FreeBoardPage()
         self._editor_page.opening_changed.connect(self._openings_page.reload)
         self._editor_page.opening_changed.connect(self._training_page.reload)
 
         sections: list[tuple[str, QWidget]] = [
-            ("Dashboard", PlaceholderPage("Dashboard")),
+            ("Dashboard", self._free_board_page),
             ("Açılışlar", self._openings_page),
             ("Redaktor", self._editor_page),
             ("Təlim", self._training_page),

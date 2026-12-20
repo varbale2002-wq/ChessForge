@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from chessforge.app.board_widget import BoardWidget
+from chessforge.app.sound_service import get_sound_service, play_move_sound
 from chessforge.domain.tactic_solving import SolveRun
 from chessforge.domain.tactics import LEVELS, THEME_BY_KEY, TacticPosition
 
@@ -175,7 +176,14 @@ class TacticSolveView(QWidget):
         solver = self._run.solver if self._run else None
         if solver is None or not solver.user_to_move:
             return
+        fen_before = solver.fen
         result = solver.submit(move)
+        if result.outcome == "wrong":
+            get_sound_service().play("wrong")
+        elif solver.finished:
+            get_sound_service().play("correct")
+        else:
+            play_move_sound(fen_before, move)
         self._refresh_board()
 
         if result.outcome == "wrong":
@@ -198,7 +206,13 @@ class TacticSolveView(QWidget):
         solver = self._run.solver if self._run else None
         if token != self._token or solver is None or solver.finished:
             return
+        fen_before = solver.fen
+        fen_before = solver.fen
         solver.play_opponent_move()
+        if solver.last_move is not None:
+            play_move_sound(fen_before, solver.last_move)
+        if solver.last_move is not None:
+            play_move_sound(fen_before, solver.last_move)
         self._refresh_board()
         if solver.finished:
             self._position_done()

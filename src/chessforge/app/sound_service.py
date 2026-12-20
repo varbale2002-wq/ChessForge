@@ -2,8 +2,11 @@
 
 from pathlib import Path
 
+import chess
 from PySide6.QtCore import QUrl
 from PySide6.QtMultimedia import QSoundEffect
+
+from chessforge.domain.sounds import sound_for_move
 
 SOUNDS_DIR = Path(__file__).resolve().parent.parent / "resources" / "sounds"
 NAMES = ("move", "capture", "check", "castle", "wrong", "correct")
@@ -37,3 +40,10 @@ def get_sound_service() -> SoundService:
     if _instance is None:
         _instance = SoundService()
     return _instance
+
+
+def play_move_sound(fen: str, move: chess.Move) -> None:
+    """Play the sound of `move` made in the position `fen` (before the move)."""
+    board = chess.Board(fen)
+    name = sound_for_move(board, move) if move in board.legal_moves else "move"
+    get_sound_service().play(name)

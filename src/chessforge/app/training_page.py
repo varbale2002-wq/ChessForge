@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from chessforge.app.board_widget import BoardWidget
+from chessforge.app.sound_service import get_sound_service, play_move_sound
 from chessforge.domain.models import Color, Opening, Variation
 from chessforge.domain.training import TrainingResult, TrainingSession
 from chessforge.services.openings import OpeningService
@@ -220,7 +221,10 @@ class TrainingPage(QWidget):
         session = self._session
         if session is None:
             return
+        fen_before = session.fen
         session.play_opponent_moves()
+        if session.last_move is not None:
+            play_move_sound(fen_before, session.last_move)
         self._refresh_board()
         if session.finished:
             self._finish()
@@ -241,7 +245,12 @@ class TrainingPage(QWidget):
         session = self._session
         if session is None or not session.user_to_move:
             return
+        fen_before = session.fen
         result = session.submit(move)
+        if result.outcome == "wrong":
+            get_sound_service().play("wrong")
+        else:
+            play_move_sound(fen_before, move)
         self._feedback.setHtml(feedback_html(result, self._variation))
 
         if result.outcome == "wrong":

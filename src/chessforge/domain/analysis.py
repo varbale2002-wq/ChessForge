@@ -1,5 +1,6 @@
 """Result of an engine analysis and how to show the score."""
 
+import math
 from dataclasses import dataclass, field
 
 import chess
@@ -40,3 +41,12 @@ def describe_score(cp: int | None, mate: int | None) -> str:
     if abs(cp) < 300:
         return f"{side} üstündür"
     return f"{side} qələbəyə yaxındır"
+
+
+def bar_fraction(cp: int | None, mate: int | None) -> float:
+    """How much of the eval bar is White's: 0.0 (all Black) .. 1.0 (all White)."""
+    if mate is not None:
+        return 1.0 if mate > 0 else 0.0
+    if cp is None:
+        return 0.5
+    return 1 / (1 + math.exp(-0.00368208 * cp))

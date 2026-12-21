@@ -13,9 +13,10 @@ from PySide6.QtWidgets import (
 
 from chessforge.app.analysis_worker import AnalysisWorker
 from chessforge.app.board_widget import BoardWidget
+from chessforge.app.eval_bar import EvalBar
 from chessforge.app.line_player import moves_to_html
 from chessforge.app.sound_service import play_move_sound
-from chessforge.domain.analysis import Analysis, describe_score, format_score
+from chessforge.domain.analysis import Analysis, bar_fraction, describe_score, format_score
 from chessforge.domain.free_game import FreeGame
 
 THINK_SECONDS = 0.6
@@ -31,6 +32,7 @@ class AnalysisPage(QWidget):
         self._best: chess.Move | None = None
 
         self._board = BoardWidget()
+        self._bar = EvalBar()
         self._status = QLabel()
         self._status.setStyleSheet("font-size: 16px; font-weight: bold;")
         self._engine_box = QCheckBox("Stockfish işləsin")
@@ -64,6 +66,7 @@ class AnalysisPage(QWidget):
         side.addWidget(self._moves_view, stretch=1)
 
         layout = QHBoxLayout(self)
+        layout.addWidget(self._bar)
         layout.addWidget(self._board, stretch=4)
         layout.addLayout(side, stretch=1)
 
@@ -84,6 +87,10 @@ class AnalysisPage(QWidget):
     @property
     def board(self) -> BoardWidget:
         return self._board
+
+    @property
+    def bar(self) -> EvalBar:
+        return self._bar
 
     @property
     def score_text(self) -> str:
@@ -107,6 +114,7 @@ class AnalysisPage(QWidget):
     def flip(self) -> None:
         self._flipped = not self._flipped
         self._board.set_flipped(self._flipped)
+        self._bar.set_flipped(self._flipped)
 
     def play_best(self) -> None:
         if self._best is not None:
@@ -125,10 +133,14 @@ class AnalysisPage(QWidget):
             self._worker = self._worker_factory()
             self._worker.finished.connect(self._on_result)
             self._worker.failed.connect(self._on_failed)
+        if not on:
+            self._bar.reset()
         self._clear_result()
         self._request()
 
     def _request(self) -> None:
+        if self._game.is_over:
+            self._bar.reset()
         if self.engine_on and self._worker is not None and not self._game.is_over:
             self._score.setText("...")
             self._worker.analyse(self._game.fen, THINK_SECONDS)
@@ -152,6 +164,9 @@ class AnalysisPage(QWidget):
         if not self.engine_on or result.fen != self._game.fen:
             return  # old answer for a position that is no longer on the board
         self._score.setText(format_score(result.cp, result.mate))
+        self._bar.set_value(
+            bar_fraction(result.cp, result.mate), format_score(result.cp, result.mate)
+        )
         self._meaning.setText(describe_score(result.cp, result.mate))
         self._best = result.best_move
         self._best_button.setEnabled(result.best_move is not None)
@@ -164,6 +179,7 @@ class AnalysisPage(QWidget):
         self._engine_box.blockSignals(True)
         self._engine_box.setChecked(False)
         self._engine_box.blockSignals(False)
+        self._bar.reset()
         self._clear_result()
         self._meaning.setText(message)
 

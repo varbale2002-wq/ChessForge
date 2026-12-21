@@ -82,3 +82,16 @@ def test_close_engine(app):
     page.set_engine(True)
     page.close_engine()
     assert holder["worker"].closed
+
+
+def test_eval_bar_follows_result(app):
+    page, holder = make_page()
+    page.set_engine(True)
+    fen = page.game.fen
+    holder["worker"].finished.emit(
+        Analysis(fen=fen, cp=300, best_move=chess.Move.from_uci("e2e4"))
+    )
+    assert page.bar.fraction > 0.7
+    assert page.bar.text == "+3.00"
+    page.set_engine(False)
+    assert page.bar.fraction == 0.5

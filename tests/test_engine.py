@@ -49,3 +49,15 @@ def test_describe_score():
     assert describe_score(-150, None) == "Qara üstündür"
     assert describe_score(500, None) == "Ağ qələbəyə yaxındır"
     assert describe_score(None, -2) == "Qara mat edir"
+
+
+def test_bar_fraction():
+    from chessforge.domain.analysis import bar_fraction
+
+    assert bar_fraction(0, None) == 0.5
+    assert bar_fraction(None, None) == 0.5
+    assert bar_fraction(300, None) > 0.7
+    assert bar_fraction(-300, None) < 0.3
+    assert abs(bar_fraction(100, None) + bar_fraction(-100, None) - 1) < 1e-9
+    assert bar_fraction(None, 3) == 1.0
+    assert bar_fraction(None, -1) == 0.0

@@ -39,3 +39,13 @@ def test_finished_game_has_no_best_move():
     with StockfishEngine() as engine:
         result = engine.analyse(fen)
     assert result.best_move is None
+
+
+def test_describe_score():
+    from chessforge.domain.analysis import describe_score
+
+    assert describe_score(10, None) == "Mövqe bərabərdir"
+    assert describe_score(60, None) == "Ağ bir az üstündür"
+    assert describe_score(-150, None) == "Qara üstündür"
+    assert describe_score(500, None) == "Ağ qələbəyə yaxındır"
+    assert describe_score(None, -2) == "Qara mat edir"

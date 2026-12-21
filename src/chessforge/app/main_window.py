@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from chessforge.app.analysis_page import AnalysisPage
 from chessforge.app.free_board_page import FreeBoardPage
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
@@ -148,6 +149,7 @@ class MainWindow(QMainWindow):
         self._training_page = TrainingPage(opening_service)
         self._tactics_page = TacticsPage(tactic_repository or TacticRepository())
         self._free_board_page = FreeBoardPage()
+        self._analysis_page = AnalysisPage()
         self._editor_page.opening_changed.connect(self._openings_page.reload)
         self._editor_page.opening_changed.connect(self._training_page.reload)
 
@@ -157,7 +159,7 @@ class MainWindow(QMainWindow):
             ("Redaktor", self._editor_page),
             ("Təlim", self._training_page),
             ("Taktika", self._tactics_page),
-            ("Analiz", PlaceholderPage("Analiz")),
+            ("Analiz", self._analysis_page),
         ]
         for title, page in sections:
             self._sidebar.addItem(title)
@@ -171,3 +173,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(self._sidebar)
         layout.addWidget(self._pages, stretch=1)
         self.setCentralWidget(central)
+
+    def closeEvent(self, event) -> None:
+        self._analysis_page.close_engine()
+        super().closeEvent(event)

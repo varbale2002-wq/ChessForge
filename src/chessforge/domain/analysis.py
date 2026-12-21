@@ -24,3 +24,19 @@ def format_score(cp: int | None, mate: int | None) -> str:
     if cp is not None:
         return f"{cp / 100:+.2f}"
     return "?"
+
+
+def describe_score(cp: int | None, mate: int | None) -> str:
+    """Short Azerbaijani meaning of a score."""
+    if mate is not None:
+        return "Ağ mat edir" if mate > 0 else "Qara mat edir"
+    if cp is None:
+        return ""
+    if abs(cp) < 30:
+        return "Mövqe bərabərdir"
+    side = "Ağ" if cp > 0 else "Qara"
+    if abs(cp) < 100:
+        return f"{side} bir az üstündür"
+    if abs(cp) < 300:
+        return f"{side} üstündür"
+    return f"{side} qələbəyə yaxındır"

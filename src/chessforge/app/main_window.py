@@ -2,11 +2,12 @@
 
 from html import escape
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QSplitter,
     QStackedWidget,
@@ -17,6 +18,7 @@ from PySide6.QtWidgets import (
 
 from chessforge.app.analysis_page import AnalysisPage
 from chessforge.app.free_board_page import FreeBoardPage
+from chessforge.app.icons import section_icon
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
 from chessforge.app.tactics_page import TacticsPage
@@ -144,7 +146,8 @@ class MainWindow(QMainWindow):
 
         self._sidebar = QListWidget()
         self._sidebar.setObjectName("sidebar")
-        self._sidebar.setFixedWidth(180)
+        self._sidebar.setFixedWidth(200)
+        self._sidebar.setIconSize(QSize(22, 22))
         self._pages = QStackedWidget()
 
         self._openings_page = OpeningsPage(opening_service)
@@ -165,7 +168,7 @@ class MainWindow(QMainWindow):
             ("Analiz", self._analysis_page),
         ]
         for title, page in sections:
-            self._sidebar.addItem(title)
+            self._sidebar.addItem(QListWidgetItem(section_icon(title), title))
             self._pages.addWidget(page)
 
         self._sidebar.currentRowChanged.connect(self._pages.setCurrentIndex)
@@ -175,7 +178,15 @@ class MainWindow(QMainWindow):
         layout = QHBoxLayout(central)
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(12)
-        layout.addWidget(self._sidebar)
+        side = QWidget()
+        side_layout = QVBoxLayout(side)
+        side_layout.setContentsMargins(0, 0, 0, 0)
+        side_layout.setSpacing(10)
+        brand = QLabel("ChessForge")
+        brand.setObjectName("brand")
+        side_layout.addWidget(brand)
+        side_layout.addWidget(self._sidebar, stretch=1)
+        layout.addWidget(side)
         layout.addWidget(self._pages, stretch=1)
         self.setCentralWidget(central)
 

@@ -14,6 +14,7 @@ PALETTE = {
 _QSS = """
 QWidget { background-color: @BG@; color: @TEXT@; font-size: 14px; }
 QLabel { background: transparent; }
+QLabel#brand { font-size: 20px; font-weight: bold; color: @ACCENT@; padding: 6px 10px; }
 QToolTip { background: @PANEL2@; color: @TEXT@; border: 1px solid @BORDER@; padding: 4px; }
 QSplitter::handle { background: @BG@; width: 6px; }
 

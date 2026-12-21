@@ -20,6 +20,7 @@ from chessforge.app.free_board_page import FreeBoardPage
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
 from chessforge.app.tactics_page import TacticsPage
+from chessforge.app.theme import APP_STYLE
 from chessforge.app.training_page import TrainingPage
 from chessforge.domain.models import Opening
 from chessforge.domain.rules import format_moves
@@ -139,8 +140,10 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("ChessForge")
         self.resize(1500, 850)
+        self.setStyleSheet(APP_STYLE)
 
         self._sidebar = QListWidget()
+        self._sidebar.setObjectName("sidebar")
         self._sidebar.setFixedWidth(180)
         self._pages = QStackedWidget()
 
@@ -170,6 +173,8 @@ class MainWindow(QMainWindow):
 
         central = QWidget()
         layout = QHBoxLayout(central)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(12)
         layout.addWidget(self._sidebar)
         layout.addWidget(self._pages, stretch=1)
         self.setCentralWidget(central)

@@ -1,0 +1,1098 @@
+{
+  "source": "20_sahmat_acilisi_rehberi.pdf",
+  "openings": [
+    {
+      "name": "İtalyan açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ filini c4-ə çıxararaq f7 xanasına təzyiq yaradır. At f3 mərkəzə nəzarət edir. Tipik plan d4 ilə mərkəzi açmaq, rok etmək və fiqurları aktiv saxlamaqdır.",
+      "variations": [
+        {
+          "name": "Sakit Giuoco Piano",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "c3",
+            "Nf6",
+            "d3",
+            "d6"
+          ],
+          "idea": "Ağ d4 hazırlayır və mərkəzi möhkəmləndirir. Qara ...Nf6 və ...d6 ilə e5 piyadasını qoruyur. Ağ üçün Nbd2, O-O və Re1 tipik inkişaf planıdır."
+        },
+        {
+          "name": "Evans qambiti ideyası",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4",
+            "Bxb4",
+            "c3",
+            "Ba5"
+          ],
+          "idea": "Ağ b-piyadasını verərək tempi və mərkəz üstünlüyünü almağa çalışır. Qara fili qoruyur. Ağ d4 və O-O ilə sürətli inkişafı davam etdirməlidir."
+        },
+        {
+          "name": "İki at müdafiəsi",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Ng5",
+            "d5",
+            "exd5",
+            "Na5"
+          ],
+          "idea": "Qara ...Nf6 ilə e4-ə hücum edir. Ağ Ng5 ilə f7-yə taktiki təzyiq göstərir; qara ...d5 ilə mərkəzdə cavab verir. Ağın əsas işi inkişafı gecikdirməməkdir."
+        }
+      ]
+    },
+    {
+      "name": "İspan (Ruy Lopez) açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ b5 fili ilə c6 atına təzyiq göstərir və e5 mərkəz piyadasına dolayı təsir edir. Uzunmüddətli plan mərkəzə təzyiq, rok və d4 hazırlığıdır.",
+      "variations": [
+        {
+          "name": "Morfi müdafiəsi",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Be7"
+          ],
+          "idea": "Qara fili sorğu-sual edir və ...Nf6 ilə e4-ə hücum edir. Ağ rok edib şah təhlükəsizliyini təmin edir. Sonrakı tipik plan Re1, c3 və d4-dür."
+        },
+        {
+          "name": "Berlin müdafiəsi",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nf6",
+            "O-O",
+            "Nxe4",
+            "d4",
+            "Nd6"
+          ],
+          "idea": "Qara dərhal mərkəzə və e4 piyadasına reaksiya verir. Ağ d4 ilə mərkəzi açır. Bu quruluşda konkret taktika və fiqurların koordinasiyası vacibdir."
+        },
+        {
+          "name": "Steinitz müdafiəsi",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "d6",
+            "d4",
+            "Bd7",
+            "Nc3",
+            "Nf6"
+          ],
+          "idea": "Qara e5-i möhkəmləndirir, lakin bir qədər passiv mövqe alır. Ağ Nc3 və d4 ilə mərkəzdə daha çox yer qazanmağa çalışır."
+        }
+      ]
+    },
+    {
+      "name": "Şotland açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ dərhal mərkəzə zərbə vurur. Məqsəd xətləri açmaq və fiqurları sürətlə inkişaf etdirməkdir. Açıq mövqelərdə taktiki hesablama xüsusilə əhəmiyyətlidir.",
+      "variations": [
+        {
+          "name": "Əsas xətt",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "Bb4"
+          ],
+          "idea": "Ağ mərkəz piyadasını geri alıb fiqur inkişafını davam etdirir. Qara ...Bb4 ilə c3 atına təzyiq göstərir. Ağ Be3, Qd2 və uzun rok planını nəzərdən keçirə bilər."
+        },
+        {
+          "name": "Şotland qambiti",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Bc4",
+            "Nf6",
+            "O-O",
+            "Bc5"
+          ],
+          "idea": "Ağ piyadanı dərhal geri almaq əvəzinə inkişaf və hücum tempi qazanır. Qara sakit inkişaf edir. Ağ c3 və e5 ideyaları ilə mərkəzi açmağa çalışır."
+        },
+        {
+          "name": "Steinitz variantı",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Qh4",
+            "Nb5",
+            "Bb4+"
+          ],
+          "idea": "Qara vəzirin erkən çıxışı ilə e4-ə təzyiq edir, lakin tempi itirmək riski var. Ağ atı aktiv saxlayaraq şahın təhlükəsizliyini və inkişafı prioritet etməlidir."
+        }
+      ]
+    },
+    {
+      "name": "Vəzir qambiti",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ c4 ilə d5 mərkəz piyadasına təzyiq göstərir. Məqsəd mərkəzi nəzarətə almaq və fiqurlar üçün açıq xətlər yaratmaqdır. Bu, məcburi piyada qurbanı deyil.",
+      "variations": [
+        {
+          "name": "Qəbul edilmiş vəzir qambiti",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "dxc4",
+            "Nf3",
+            "Nf6",
+            "e3",
+            "e6",
+            "Bxc4",
+            "c5"
+          ],
+          "idea": "Qara c4 piyadasını götürür, amma ağ inkişafla onu geri almağa çalışır. ...c5 qara üçün mərkəzə qarşı əsas zərbədir. Ağ inkişafı tamamlayıb dxc5 və ya Nc3 ideyalarını seçir."
+        },
+        {
+          "name": "Slav müdafiəsinə keçid",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nf3",
+            "Nf6",
+            "Nc3",
+            "dxc4",
+            "a4",
+            "Bf5"
+          ],
+          "idea": "Qara d5-i c6 ilə dəstəkləyir. Ağ a4 ilə ...b5 genişlənməsini çətinləşdirir. Qara filini c8-dən çıxarmağa çalışır."
+        },
+        {
+          "name": "Qapalı quruluş",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "Nf6",
+            "Nf3",
+            "Be7",
+            "Bg5",
+            "O-O"
+          ],
+          "idea": "Qara mərkəzi möhkəm saxlayır və rahat inkişaf edir. Ağ Bg5 ilə f6 atına bağlama yaradır. Sonrakı plan e3, Rc1 və şah qanadında inkişafdır."
+        }
+      ]
+    },
+    {
+      "name": "London sistemi",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ fili erkən f4-ə çıxarır və möhkəm piyada quruluşu yaradır. Sistemli inkişafı və planları öyrənmək asandır. Ağ e3, Bd3, Nbd2 və O-O ilə rahat mövqe qurur.",
+      "variations": [
+        {
+          "name": "Klassik London",
+          "moves": [
+            "d4",
+            "d5",
+            "Nf3",
+            "Nf6",
+            "Bf4",
+            "e6",
+            "e3",
+            "Bd6",
+            "Bg3",
+            "O-O"
+          ],
+          "idea": "Ağ fili dəyişmədən qoruyur və möhkəm mərkəz saxlayır. Qara ...Bd6 ilə fil mübadiləsi istəyir. Ağ h3 və Bd3 ilə fiqurlarını uyğunlaşdırır."
+        },
+        {
+          "name": "...c5 qarşısında",
+          "moves": [
+            "d4",
+            "d5",
+            "Nf3",
+            "Nf6",
+            "Bf4",
+            "c5",
+            "e3",
+            "Nc6",
+            "c3",
+            "Qb6"
+          ],
+          "idea": "Qara dərhal d4-ə və b2-yə təzyiq göstərir. Ağ c3 ilə mərkəzi dəstəkləyir. Vəzirin b6-ya çıxışına qarşı b3 və Qb3 kimi müdafiə ideyaları mövcuddur."
+        },
+        {
+          "name": "Hind quruluşu",
+          "moves": [
+            "d4",
+            "Nf6",
+            "Nf3",
+            "g6",
+            "Bf4",
+            "Bg7",
+            "e3",
+            "O-O",
+            "Be2",
+            "d6"
+          ],
+          "idea": "Qara filini uzun diaqonalda yerləşdirir və rok edir. Ağ möhkəm quruluş saxlayır. Ağın planı Nbd2, c3 və e4 hazırlığıdır."
+        }
+      ]
+    },
+    {
+      "name": "İngilis açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ mərkəzi birbaşa piyada ilə tutmaq əvəzinə d5 xanasına nəzarət edir. Çevik açılışdır: mövqe xarakterinə görə d4 və ya e4 quruluşuna keçə bilər.",
+      "variations": [
+        {
+          "name": "Simmetrik variant",
+          "moves": [
+            "c4",
+            "c5",
+            "Nc3",
+            "Nc6",
+            "g3",
+            "g6",
+            "Bg2",
+            "Bg7",
+            "Nf3",
+            "Nf6"
+          ],
+          "idea": "Hər iki tərəf eyni quruluşu qurur. Ağ Bg2 fili ilə uzun diaqonalı nəzarətdə saxlayır. O-O, d3 və Rb1 kimi sakit planlar mümkündür."
+        },
+        {
+          "name": "Reversed Sicilian",
+          "moves": [
+            "c4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "g3",
+            "d5",
+            "cxd5",
+            "Nxd5",
+            "Bg2",
+            "Nb6"
+          ],
+          "idea": "Qara mərkəzi ...e5 və ...d5 ilə tutur. Ağ c-piyadasını dəyişərək mərkəzin xarakterini müəyyən edir. Ağ Bg2 və Nf3 ilə inkişafı tamamlayır."
+        },
+        {
+          "name": "Kral Hind quruluşu",
+          "moves": [
+            "c4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "g3",
+            "Bg7",
+            "Bg2",
+            "O-O",
+            "Nf3",
+            "d6"
+          ],
+          "idea": "Qara fiançetto quruluşu yaradır və mərkəzə ...e5 ilə zərbə hazırlayır. Ağ d4 və ya Nf3-d4 planları ilə mərkəzə nəzarət etməlidir."
+        }
+      ]
+    },
+    {
+      "name": "Réti açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ mərkəzi uzaqdan idarə edir və rəqibin piyada quruluşuna uyğunlaşır. Réti çevik inkişaf və transpozisiya imkanları ilə seçilir.",
+      "variations": [
+        {
+          "name": "Klassik Réti",
+          "moves": [
+            "Nf3",
+            "d5",
+            "c4",
+            "d4",
+            "g3",
+            "Nc6",
+            "Bg2",
+            "e5",
+            "O-O",
+            "Nf6"
+          ],
+          "idea": "Qara mərkəzdə yer qazanır, ağ isə Bg2 fili ilə mərkəzə uzaqdan təzyiq göstərir. Ağ d3, e3 və exd4 ideyaları ilə mərkəzi hədəfə alır."
+        },
+        {
+          "name": "Slav tipli quruluş",
+          "moves": [
+            "Nf3",
+            "d5",
+            "c4",
+            "c6",
+            "g3",
+            "Nf6",
+            "Bg2",
+            "Bf5",
+            "O-O",
+            "e6"
+          ],
+          "idea": "Qara möhkəm piyada zənciri qurur və filini piyada zəncirindən kənara çıxarır. Ağ d3 və Nbd2 ilə rahat inkişaf edir, sonra e4 hazırlaya bilər."
+        },
+        {
+          "name": "Kral Hind keçidi",
+          "moves": [
+            "Nf3",
+            "Nf6",
+            "g3",
+            "g6",
+            "Bg2",
+            "Bg7",
+            "O-O",
+            "O-O",
+            "c4",
+            "d6"
+          ],
+          "idea": "Hər iki tərəf fiançetto edir. Ağ c4 ilə d5-ə nəzarət edir, qara ...e5 və ...Nc6 ilə mərkəzdə mübarizə aparır."
+        }
+      ]
+    },
+    {
+      "name": "Vyana açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ atı c3-ə çıxararaq e4-ü dəstəkləyir və f-piyadasını irəli sürmək imkanını saxlayır. Vyana həm sakit inkişaf, həm də hücum planları verir.",
+      "variations": [
+        {
+          "name": "Sakit Vyana",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "g3",
+            "d5",
+            "exd5",
+            "Nxd5",
+            "Bg2"
+          ],
+          "idea": "Ağ filini uzun diaqonala yerləşdirir. Qara mərkəzdə fəaldır. Ağ Nge2, O-O və d3 ilə mövqeyini möhkəmləndirir."
+        },
+        {
+          "name": "Falkbeer tipli cavab",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "f4",
+            "d5",
+            "fxe5",
+            "Nxe4",
+            "Nf3"
+          ],
+          "idea": "Ağ f-piyadası ilə mərkəzi genişləndirir. Qara ...d5 və ...Nxe4 ilə mərkəzə qarşı oynayır. Ağ fiqurları sürətlə inkişaf etdirməli və şahını təhlükəsiz yerə çıxarmalıdır."
+        },
+        {
+          "name": "Qara fil inkişafı",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "Qg4",
+            "Qf6",
+            "Nd5"
+          ],
+          "idea": "Ağ Qg4 ilə g7-yə təzyiq yaratmağa çalışır. Qara vəziri f6-ya çıxarıb müdafiəni təşkil edir. Ağ Nd5 ilə tempi və aktivliyi artırır."
+        }
+      ]
+    },
+    {
+      "name": "Kral qambiti",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ f-piyadasını təklif edərək e5 mərkəz piyadasını aradan qaldırmaq və sürətli inkişaf qazanmaq istəyir. Kəskin açılışdır; şah təhlükəsizliyi və dəqiq hesablama vacibdir.",
+      "variations": [
+        {
+          "name": "Qəbul edilmiş qambit",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4",
+            "Nf3",
+            "g5",
+            "h4",
+            "g4",
+            "Ne5"
+          ],
+          "idea": "Qara piyadanı saxlayaraq şah qanadında yer qazanır. Ağ atı aktiv mövqeyə gətirib tempi artırır. Ağın kompensasiyası inkişaf və hücum imkanlarıdır."
+        },
+        {
+          "name": "Falkbeer əks-qambiti",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "d5",
+            "exd5",
+            "e4",
+            "d3",
+            "Nf6",
+            "dxe4"
+          ],
+          "idea": "Qara qambiti qəbul etmək əvəzinə mərkəzə zərbə vurur. Ağ mərkəzdəki gərginliyi açır və fiqurların inkişafına diqqət etməlidir."
+        },
+        {
+          "name": "Qəbul etmədən müdafiə",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "Bc5",
+            "Nf3",
+            "d6",
+            "Nc3",
+            "Nf6",
+            "Bc4"
+          ],
+          "idea": "Qara piyadanı götürmədən fiqurlarını inkişaf etdirir. Ağ Nf3 və Bc4 ilə sürətli hücum mövqeyi qurur. Hər iki tərəf rok etməyə hazırlaşır."
+        }
+      ]
+    },
+    {
+      "name": "Katalan açılışı",
+      "color": "white",
+      "eco": null,
+      "idea": "Ağ filini g2-yə yerləşdirərək uzun diaqonalda təzyiq yaradır. Mərkəz möhkəm saxlanılır, uzunmüddətli mövqe üstünlüyü hədəflənir.",
+      "variations": [
+        {
+          "name": "Qapalı Katalan",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "g3",
+            "d5",
+            "Bg2",
+            "Be7",
+            "Nf3",
+            "O-O"
+          ],
+          "idea": "Qara c4 piyadasını dərhal götürmür və möhkəm mərkəz qurur. Ağ O-O və Qc2 ilə inkişaf edir, filin uzun diaqonal təzyiqini saxlayır."
+        },
+        {
+          "name": "Açıq Katalan",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "g3",
+            "d5",
+            "Bg2",
+            "dxc4",
+            "Nf3"
+          ],
+          "idea": "Qara c4 piyadasını götürərək material qazanır, lakin ağ inkişafla onu geri almağa çalışır. Ağ Qc2, a4 və Ne5 ideyalarını nəzərdən keçirir."
+        },
+        {
+          "name": "...c5 qarşısında",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "g3",
+            "c5",
+            "Nf3",
+            "cxd4",
+            "Nxd4"
+          ],
+          "idea": "Qara mərkəzi dərhal dəyişir. Ağ atla geri alaraq mərkəzdə aktiv fiqur saxlayır. Sonrakı plan Bg2, O-O və Nc3-dür."
+        }
+      ]
+    },
+    {
+      "name": "Siciliya müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara ...c5 ilə mərkəzin d4 xanasına təzyiq edir və asimmetrik mövqe yaradır. Aktiv əks-oyun verir, lakin nəzəriyyəsi genişdir.",
+      "variations": [
+        {
+          "name": "Açıq Siciliya",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "a6"
+          ],
+          "idea": "Qara ...a6 ilə b5 və ...e5 ideyalarını hazırlayır. Ağ mərkəzdə yer və inkişaf üstünlüyü qazanır. Qara əks-oyunu şah qanadında və mərkəzdə qurur."
+        },
+        {
+          "name": "Klassik Siciliya",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "d6"
+          ],
+          "idea": "Qara fiqurları təbii xanalara çıxarır və ...d6 ilə e5-i nəzarətdə saxlayır. Ağ Be3 və f3 ilə şah qanadında hücum hazırlaya bilər."
+        },
+        {
+          "name": "Kan variantı",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "a6",
+            "Bd3"
+          ],
+          "idea": "Qara ...a6 ilə ...b5 hazırlayır və inkişafını çevik saxlayır. Ağ mərkəzdə üstünlük qurur. Qara ...Qc7, ...Nf6 və ...b5 planını izləyə bilər."
+        }
+      ]
+    },
+    {
+      "name": "Fransız müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara e6 ilə d5 irəliləyişini hazırlayır. Möhkəm mərkəz yaradır, lakin c8 fili bəzən məhdud qala bilər. Əsas mübarizə mərkəzin bağlanması və zəncirlərin hücumudur.",
+      "variations": [
+        {
+          "name": "İrəliləmə variantı",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "e5",
+            "c5",
+            "c3",
+            "Nc6",
+            "Nf3"
+          ],
+          "idea": "Qara ...c5 ilə ağın d4 zəncirinin əsasını hədəfə alır. Ağ c3 və Nf3 ilə mərkəzi möhkəmləndirir. Qara ...Qb6 və ...Bd7 ilə təzyiqi artıra bilər."
+        },
+        {
+          "name": "Mübadilə variantı",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "exd5",
+            "exd5",
+            "Nf3",
+            "Nf6",
+            "Bd3"
+          ],
+          "idea": "Piyada mübadiləsi mövqeni açıq və simmetrik edir. Qara sürətli inkişaf və bərabərlik axtarır. Ağ fiqurlarını aktiv xanalara yerləşdirməlidir."
+        },
+        {
+          "name": "Tarrasch variantı",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nd2",
+            "c5",
+            "exd5",
+            "exd5",
+            "Ngf3"
+          ],
+          "idea": "Qara ...c5 ilə d4-ə təzyiq göstərir. Ağ Nd2 ilə e4 piyadasını dəstəkləyir və strukturunu qoruyur. Qara açıq xətlərdə aktivlik axtarır."
+        }
+      ]
+    },
+    {
+      "name": "Karo-Kann müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara ...d5 hazırlayır və mərkəzə möhkəm hücum edir. Fransızdan fərqli olaraq c8 fili çox vaxt piyada zəncirindən kənara çıxa bilir.",
+      "variations": [
+        {
+          "name": "Klassik variant",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "Nc3",
+            "dxe4",
+            "Nxe4",
+            "Bf5",
+            "Ng3",
+            "Bg6"
+          ],
+          "idea": "Qara mərkəzi dəyişir və filini piyada zəncirindən kənara çıxarır. Ağ Ng3 ilə fili sorğu-sual edir. Qara filini qoruyub ...e6 və ...Nd7 ilə inkişaf edir."
+        },
+        {
+          "name": "İrəliləmə variantı",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "e5",
+            "Bf5",
+            "Nf3",
+            "e6",
+            "Be2"
+          ],
+          "idea": "Ağ mərkəzdə yer qazanır. Qara ...Bf5 ilə problemli fili aktiv inkişaf etdirir. Sonrakı plan ...c5 ilə ağın mərkəz zəncirinə təzyiqdir."
+        },
+        {
+          "name": "Mübadilə variantı",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "exd5",
+            "cxd5",
+            "Bd3",
+            "Nc6",
+            "c3"
+          ],
+          "idea": "Qara c-piyadası ilə geri alaraq sağlam mərkəz qurur. Ağ c3 və Nf3 ilə mövqeyini möhkəmləndirir. Qara ...Nf6 və ...Bg4 ilə inkişafı davam etdirir."
+        }
+      ]
+    },
+    {
+      "name": "Skandinaviya müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara dərhal e4 piyadasına hücum edir. Mərkəzdə erkən mübadilə baş verir; qara fiqurlarını aktiv inkişaf etdirməli və vəzirin vaxt itkisinə yol verməməlidir.",
+      "variations": [
+        {
+          "name": "Vəzir d5-ə",
+          "moves": [
+            "e4",
+            "d5",
+            "exd5",
+            "Qxd5",
+            "Nc3",
+            "Qa5",
+            "d4",
+            "Nf6",
+            "Nf3"
+          ],
+          "idea": "Qara piyadanı vəzirlə geri alır, sonra vəziri təhlükəsiz yerə çəkir. Ağ Nc3 ilə tempi qazanır. Qara ...c6, ...Bf5 və ...e6 ilə möhkəm inkişaf etməlidir."
+        },
+        {
+          "name": "Müasir ...Nf6",
+          "moves": [
+            "e4",
+            "d5",
+            "exd5",
+            "Nf6",
+            "d4",
+            "Nxd5",
+            "Nf3",
+            "g6",
+            "Bc4"
+          ],
+          "idea": "Qara vəziri erkən çıxarmadan piyadanı atla geri almağa çalışır. Ağ inkişafda tempi saxlayır. Qara ...Bg7 və ...O-O ilə şahını təhlükəsizləşdirir."
+        },
+        {
+          "name": "Qapalı mərkəz",
+          "moves": [
+            "e4",
+            "d5",
+            "exd5",
+            "Qxd5",
+            "Nc3",
+            "Qd6",
+            "d4",
+            "Nf6",
+            "Nf3"
+          ],
+          "idea": "Qara vəziri d6-da saxlayaraq ...c6 və ...Bf5 hazırlayır. Ağ inkişaf və mərkəz üstünlüyünə malikdir. Qara fiqurlarını aktivləşdirib mərkəzə təzyiq göstərməlidir."
+        }
+      ]
+    },
+    {
+      "name": "Pirts müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara mərkəzi dərhal piyadalarla tutmur; fiqurlarla təzyiq göstərir və ...g6, ...Bg7 quruluşu yaradır. Ağ geniş mərkəz qurur, qara onu sonradan hədəfə alır.",
+      "variations": [
+        {
+          "name": "Klassik sistem",
+          "moves": [
+            "e4",
+            "d6",
+            "d4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "Nf3",
+            "Bg7",
+            "Be2",
+            "O-O"
+          ],
+          "idea": "Qara filini g7-yə yerləşdirib mərkəzi uzaqdan nəzarətdə saxlayır. Ağ sakit inkişaf edir. Qara ...c6 və ...e5 və ya ...c5 ilə mərkəzə zərbə hazırlayır."
+        },
+        {
+          "name": "Ağ hücum quruluşu",
+          "moves": [
+            "e4",
+            "d6",
+            "d4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "f4",
+            "Bg7",
+            "Nf3",
+            "O-O"
+          ],
+          "idea": "Ağ f4 ilə geniş mərkəz və hücum imkanları yaradır. Qara rok edib ...c5 və ...Nc6 ilə mərkəzə qarşı oynamalıdır. Ağ şah təhlükəsizliyini unutmamalıdır."
+        },
+        {
+          "name": "Austrian hücumu",
+          "moves": [
+            "e4",
+            "d6",
+            "d4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "f4",
+            "Bg7",
+            "Nf3",
+            "c5"
+          ],
+          "idea": "Qara ...c5 ilə d4 mərkəzinə dərhal zərbə vurur. Ağ d5 ilə sahə qazana və ya e5 ilə gərginliyi artıra bilər. Qara aktiv fiqur oyunu axtarır."
+        }
+      ]
+    },
+    {
+      "name": "Müasir müdafiə",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara ...Bg7 və ...d6 ilə çevik quruluş qurur. Rəqibə mərkəzdə yer verir, sonra ...c5 və ya ...e5 ilə mərkəzi hədəfə alır.",
+      "variations": [
+        {
+          "name": "Fiançetto quruluşu",
+          "moves": [
+            "e4",
+            "g6",
+            "d4",
+            "Bg7",
+            "Nc3",
+            "d6",
+            "Nf3",
+            "a6",
+            "Be2"
+          ],
+          "idea": "Qara filini uzun diaqonala yerləşdirir və ...b5 genişlənməsini düşünür. Ağ mərkəzi saxlayıb O-O etməlidir. Qara ...b5 və ...Bb7 ilə qanad oyunu qura bilər."
+        },
+        {
+          "name": "...c5 planı",
+          "moves": [
+            "e4",
+            "g6",
+            "d4",
+            "Bg7",
+            "Nc3",
+            "d6",
+            "Be3",
+            "a6",
+            "Qd2"
+          ],
+          "idea": "Qara ...a6 ilə ...b5 hazırlayır. Ağ Qd2 və uzun rokla hücum qura bilər. Qara mərkəzə və şah qanadına diqqət yetirməlidir."
+        },
+        {
+          "name": "...e5 planı",
+          "moves": [
+            "e4",
+            "g6",
+            "d4",
+            "Bg7",
+            "Nc3",
+            "d6",
+            "Nf3",
+            "Nd7",
+            "Be2"
+          ],
+          "idea": "Qara ...e5 hazırlamaq üçün atı d7-yə gətirir. Ağ mərkəz üstünlüyünü saxlayır. Qara ...e5 oynadıqdan sonra fiqurların aktivliyini artırmalıdır."
+        }
+      ]
+    },
+    {
+      "name": "Alekhine müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara atla e4 piyadasına hücum edir və ağ piyadaları irəli çəkməyə təhrik edir. Sonra həmin geniş mərkəzə ...d6 və ...c5 ilə təzyiq göstərir.",
+      "variations": [
+        {
+          "name": "İrəliləmə variantı",
+          "moves": [
+            "e4",
+            "Nf6",
+            "e5",
+            "Nd5",
+            "d4",
+            "d6",
+            "Nf3",
+            "g6",
+            "Bc4"
+          ],
+          "idea": "Ağ e5 və d4 ilə geniş mərkəz qurur. Qara ...d6 ilə zəncirin əsasını hədəfə alır. Ağ inkişafı tamamlamalı, qara isə mərkəzi dağıtmaq üçün düzgün vaxt seçməlidir."
+        },
+        {
+          "name": "Mübadilə variantı",
+          "moves": [
+            "e4",
+            "Nf6",
+            "e5",
+            "Nd5",
+            "d4",
+            "d6",
+            "c4",
+            "Nb6",
+            "exd6"
+          ],
+          "idea": "Ağ mərkəzdə yer qazanır, sonra piyada gərginliyini dəyişir. Qara atı b6-da saxlayıb ...cxd6 ilə mövqeni bərpa edə bilər. Açıq xətlərdə inkişaf vacibdir."
+        },
+        {
+          "name": "Dörd piyadalar hücumu",
+          "moves": [
+            "e4",
+            "Nf6",
+            "e5",
+            "Nd5",
+            "d4",
+            "d6",
+            "c4",
+            "Nb6",
+            "f4"
+          ],
+          "idea": "Ağ böyük piyada mərkəzi qurur. Qara ...dxe5 və ...Nc6 kimi zərbələrlə bu mərkəzi hədəfə almalıdır. Ağın üstünlüyü sahə, zəifliyi isə inkişafın gecikə bilməsidir."
+        }
+      ]
+    },
+    {
+      "name": "Kral Hind müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara ...Bg7 və ...d6 ilə çevik quruluş yaradır. Ağ mərkəzdə yer alır, qara isə çox vaxt ...e5 və ya ...c5 ilə əks-hücum edir.",
+      "variations": [
+        {
+          "name": "Klassik sistem",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "Nf3",
+            "O-O"
+          ],
+          "idea": "Qara rok edib ...e5 hazırlayır. Ağ mərkəzi möhkəm saxlayır. Mərkəz bağlanarsa qara şah qanadında, ağ isə vəzir qanadında oyun axtara bilər."
+        },
+        {
+          "name": "Sämisch sistemi",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f3"
+          ],
+          "idea": "Ağ f3 ilə e4 mərkəzini gücləndirir və uzun rokla hücum planlaya bilər. Qara ...O-O və ...c5 ilə mərkəzə qarşı oynamalıdır."
+        },
+        {
+          "name": "Fiançetto sistemi",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nf3",
+            "Bg7",
+            "g3",
+            "O-O",
+            "Bg2",
+            "d6"
+          ],
+          "idea": "Ağ və qara filini uzun diaqonala yerləşdirir. Qara ...e5 və ya ...c5 hazırlayır. Ağ möhkəm inkişaf edib mərkəzdə nəzarəti saxlayır."
+        }
+      ]
+    },
+    {
+      "name": "Nimzo-Hind müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara Bb4 ilə c3 atını bağlayır və ağın e4 qurmasını çətinləşdirir. Fiqur mübadiləsi və piyada quruluşuna təsir əsas strateji mövzulardır.",
+      "variations": [
+        {
+          "name": "Rubinstein sistemi",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "e3",
+            "O-O",
+            "Bd3",
+            "d5"
+          ],
+          "idea": "Ağ e3 və Bd3 ilə möhkəm quruluş yaradır. Qara ...d5 ilə mərkəzə nəzarət edir. Ağ Nf3 və O-O ilə inkişafı tamamlayır."
+        },
+        {
+          "name": "Klassik sistem",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Qc2",
+            "O-O",
+            "a3",
+            "Bxc3+"
+          ],
+          "idea": "Ağ Qc2 ilə iki fili qorumağa və e4 hazırlamağa çalışır. Qara ...Bxc3+ ilə ağın piyada quruluşunu dəyişir. Ağ bxc3 ilə mərkəz və fil cütlüyü əldə edə bilər."
+        },
+        {
+          "name": "Sämisch sistemi",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "a3",
+            "Bxc3+",
+            "bxc3"
+          ],
+          "idea": "Ağ iki fil və mərkəz imkanları müqabilində ikiqat c-piyadası qəbul edir. Qara piyada quruluşunun zəifliklərinə təzyiq göstərməlidir. Ağ mərkəzi e4 ilə qurmağa çalışır."
+        }
+      ]
+    },
+    {
+      "name": "Slav müdafiəsi",
+      "color": "black",
+      "eco": null,
+      "idea": "Qara d5 piyadasını c6 ilə dəstəkləyir və c8 filinin inkişaf yolunu açıq saxlayır. Möhkəm və etibarlı müdafiədir.",
+      "variations": [
+        {
+          "name": "Əsas Slav",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nf3",
+            "Nf6",
+            "Nc3",
+            "dxc4",
+            "a4",
+            "Bf5"
+          ],
+          "idea": "Qara c4 piyadasını götürür və filini c8-dən çıxarır. Ağ a4 ilə ...b5-i çətinləşdirir. Sonra e3 və Bxc4 ilə piyadanı geri almaq planı var."
+        },
+        {
+          "name": "Qapalı Slav",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nf3",
+            "Nf6",
+            "e3",
+            "e6",
+            "Bd3"
+          ],
+          "idea": "Qara möhkəm mərkəz saxlayır. Ağ Bd3 və O-O ilə sakit inkişaf edir. Qara ...Bd6 və ...O-O ilə mövqeyini tamamlayır."
+        },
+        {
+          "name": "Exchange Slav",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "cxd5",
+            "cxd5",
+            "Nc3",
+            "Nf6",
+            "Nf3"
+          ],
+          "idea": "Piyada mübadiləsi simmetrik quruluş yaradır. Qara bərabərliyi və aktiv fiqur oyununu hədəfləyir. Ağ kiçik inkişaf üstünlüyündən istifadə etməlidir."
+        }
+      ]
+    }
+  ]
+}

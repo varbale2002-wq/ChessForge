@@ -12,7 +12,7 @@ from sqlalchemy.orm import (
     sessionmaker,
 )
 
-from chessforge.domain.models import Opening, Variation
+from chessforge.domain.models import EndgameTopic, ModelGame, Opening, Variation
 
 
 def default_db_path() -> Path:
@@ -36,6 +36,16 @@ class OpeningRow(Base):
         cascade="all, delete-orphan",
         order_by="VariationRow.position",
     )
+    endgames: Mapped[list["EndgameRow"]] = relationship(
+        back_populates="opening",
+        cascade="all, delete-orphan",
+        order_by="EndgameRow.position",
+    )
+    games: Mapped[list["ModelGameRow"]] = relationship(
+        back_populates="opening",
+        cascade="all, delete-orphan",
+        order_by="ModelGameRow.position",
+    )
 
 
 class VariationRow(Base):
@@ -51,6 +61,36 @@ class VariationRow(Base):
     # JSON object: {"move index": {"wrong san": "why it is wrong"}}
     mistakes: Mapped[str] = mapped_column(Text, default="{}")
     opening: Mapped[OpeningRow] = relationship(back_populates="variations")
+
+
+class EndgameRow(Base):
+    __tablename__ = "endgame_topics"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    opening_id: Mapped[int] = mapped_column(ForeignKey("openings.id"))
+    position: Mapped[int]
+    title: Mapped[str] = mapped_column(String(200))
+    text: Mapped[str] = mapped_column(Text, default="")
+    fen: Mapped[str] = mapped_column(String(100), default="")
+    opening: Mapped[OpeningRow] = relationship(back_populates="endgames")
+
+
+class ModelGameRow(Base):
+    __tablename__ = "model_games"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    opening_id: Mapped[int] = mapped_column(ForeignKey("openings.id"))
+    position: Mapped[int]
+    title: Mapped[str] = mapped_column(String(200))
+    white: Mapped[str] = mapped_column(String(100), default="")
+    black: Mapped[str] = mapped_column(String(100), default="")
+    event: Mapped[str] = mapped_column(String(200), default="")
+    date: Mapped[str] = mapped_column(String(50), default="")
+    result: Mapped[str] = mapped_column(String(8), default="*")
+    summary: Mapped[str] = mapped_column(Text, default="")
+    moves: Mapped[str] = mapped_column(Text)  # SAN moves separated by spaces
+    notes: Mapped[str] = mapped_column(Text, default="[]")  # JSON list of strings
+    opening: Mapped[OpeningRow] = relationship(back_populates="games")
 
 
 class DismissedRow(Base):
@@ -83,6 +123,25 @@ def _to_row(opening: Opening) -> OpeningRow:
             )
             for index, variation in enumerate(opening.variations)
         ],
+        endgames=[
+            EndgameRow(position=index, title=topic.title, text=topic.text, fen=topic.fen)
+            for index, topic in enumerate(opening.endgames)
+        ],
+        games=[
+            ModelGameRow(
+                position=index,
+                title=game.title,
+                white=game.white,
+                black=game.black,
+                event=game.event,
+                date=game.date,
+                result=game.result,
+                summary=game.summary,
+                moves=" ".join(game.moves),
+                notes=json.dumps(game.notes, ensure_ascii=False),
+            )
+            for index, game in enumerate(opening.games)
+        ],
     )
 
 
@@ -99,6 +158,22 @@ def _to_domain(row: OpeningRow) -> Opening:
                     int(i): notes
                     for i, notes in json.loads(variation.mistakes or "{}").items()
                 },
+            )
+        )
+    for topic in row.endgames:
+        opening.add_endgame(EndgameTopic(topic.title, topic.text, topic.fen))
+    for game in row.games:
+        opening.add_game(
+            ModelGame(
+                title=game.title,
+                white=game.white,
+                black=game.black,
+                moves=game.moves.split(),
+                result=game.result,
+                event=game.event,
+                date=game.date,
+                summary=game.summary,
+                notes=json.loads(game.notes),
             )
         )
     return opening

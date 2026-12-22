@@ -8,7 +8,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from chessforge.domain.models import Opening, Variation
+from chessforge.domain.models import EndgameTopic, ModelGame, Opening, Variation
 from chessforge.infrastructure.database import OpeningRepository
 
 # Names used in the PDF that already exist in the app under another name.
@@ -46,6 +46,26 @@ def load_openings(path: Path) -> list[Opening]:
             opening.add_variation(
                 Variation(
                     name=line["name"], moves=line["moves"], idea=line.get("idea", ""), **extra
+                )
+            )
+        for topic in item.get("endgames", []):
+            opening.add_endgame(
+                EndgameTopic(
+                    title=topic["title"], text=topic.get("text", ""), fen=topic.get("fen", "")
+                )
+            )
+        for game in item.get("games", []):
+            opening.add_game(
+                ModelGame(
+                    title=game["title"],
+                    white=game.get("white", ""),
+                    black=game.get("black", ""),
+                    moves=game["moves"],
+                    result=game.get("result", "*"),
+                    event=game.get("event", ""),
+                    date=game.get("date", ""),
+                    summary=game.get("summary", ""),
+                    notes=game.get("notes", []),
                 )
             )
         openings.append(opening)

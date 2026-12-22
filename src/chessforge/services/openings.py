@@ -80,6 +80,24 @@ class OpeningService:
                     "color": opening.color,
                     "eco": opening.eco,
                     "idea": opening.idea,
+                    "endgames": [
+                        {"title": t.title, "text": t.text, "fen": t.fen}
+                        for t in opening.endgames
+                    ],
+                    "games": [
+                        {
+                            "title": g.title,
+                            "white": g.white,
+                            "black": g.black,
+                            "event": g.event,
+                            "date": g.date,
+                            "result": g.result,
+                            "summary": g.summary,
+                            "moves": g.moves,
+                            "notes": g.notes,
+                        }
+                        for g in opening.games
+                    ],
                     "variations": [
                         {
                             "name": v.name,

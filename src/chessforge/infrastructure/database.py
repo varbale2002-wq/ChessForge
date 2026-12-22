@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from sqlalchemy import ForeignKey, String, Text, create_engine, inspect, select, text
+from sqlalchemy import ForeignKey, String, Text, create_engine, delete, inspect, select, text
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
@@ -184,3 +184,10 @@ class OpeningRepository:
                 )
             )
             return [row.split() for row in rows]
+
+    def clear_all(self) -> None:
+        """Remove every opening, every line and every 'dismissed' mark."""
+        with self._sessions.begin() as session:
+            for row in session.scalars(select(OpeningRow)).all():
+                session.delete(row)  # the lines go with it (cascade)
+            session.execute(delete(DismissedRow))

@@ -1,5 +1,6 @@
 """Application service for working with openings. The UI talks to this, not to the database."""
 
+import json
 from pathlib import Path
 
 from chessforge.domain.models import Opening
@@ -67,3 +68,42 @@ class OpeningService:
         if deleted:
             self._repository.dismiss(name)
         return deleted
+
+    def export_all(self, path: Path) -> int:
+        """Write every opening (with notes and mistakes) to a JSON file. Returns the count."""
+        items = []
+        for name in self._repository.list_names():
+            opening = self._repository.get(name)
+            items.append(
+                {
+                    "name": opening.name,
+                    "color": opening.color,
+                    "eco": opening.eco,
+                    "idea": opening.idea,
+                    "variations": [
+                        {
+                            "name": v.name,
+                            "moves": v.moves,
+                            "idea": v.idea,
+                            "notes": v.notes,
+                            "mistakes": {str(i): n for i, n in v.mistakes.items()},
+                        }
+                        for v in opening.variations
+                    ],
+                }
+            )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = {"source": "backup", "openings": items}
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return len(items)
+
+    def replace_all(self, openings: list[Opening], dismiss_names: list[str]) -> int:
+        """Delete everything and store `openings`. Names in `dismiss_names` never come back."""
+        self._repository.clear_all()
+        for opening in openings:
+            self._repository.save(opening)
+        keep = {opening.name for opening in openings}
+        for name in dismiss_names:
+            if name not in keep:
+                self._repository.dismiss(name)
+        return len(openings)

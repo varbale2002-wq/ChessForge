@@ -38,8 +38,15 @@ def load_openings(path: Path) -> list[Opening]:
             idea=item.get("idea", ""),
         )
         for line in item["variations"]:
+            extra = {}
+            if "notes" in line:
+                extra["notes"] = line["notes"]
+            if "mistakes" in line:
+                extra["mistakes"] = {int(i): n for i, n in line["mistakes"].items()}
             opening.add_variation(
-                Variation(name=line["name"], moves=line["moves"], idea=line.get("idea", ""))
+                Variation(
+                    name=line["name"], moves=line["moves"], idea=line.get("idea", ""), **extra
+                )
             )
         openings.append(opening)
     return openings

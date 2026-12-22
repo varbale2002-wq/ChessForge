@@ -11,16 +11,23 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QSplitter,
     QStackedWidget,
+    QTabWidget,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
 
 from chessforge.app.analysis_page import AnalysisPage
+from chessforge.app.board_widget import BoardWidget
 from chessforge.app.free_board_page import FreeBoardPage
 from chessforge.app.icons import section_icon
 from chessforge.app.line_player import LinePlayer
 from chessforge.app.opening_editor import OpeningEditorPage
+from chessforge.app.opening_sections import (
+    empty_section_html,
+    endgame_to_html,
+    game_to_html,
+)
 from chessforge.app.tactics_page import TacticsPage
 from chessforge.app.theme import APP_STYLE
 from chessforge.app.training_page import TrainingPage
@@ -63,31 +70,44 @@ class OpeningsPage(QWidget):
 
         self._openings_list = QListWidget()
         self._variations_list = QListWidget()
+        self._endgames_list = QListWidget()
+        self._games_list = QListWidget()
         self._player = LinePlayer()
+        self._position_board = BoardWidget()
+        self._center = QStackedWidget()
+        self._center.addWidget(self._player)
+        self._center.addWidget(self._position_board)
         self._details = QTextBrowser()
+
+        self._tabs = QTabWidget()
+        self._tabs.addTab(self._variations_list, "Variantlar")
+        self._tabs.addTab(self._endgames_list, "Sonluqlar")
+        self._tabs.addTab(self._games_list, "Nümunə oyunlar")
 
         left = QWidget()
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.addWidget(QLabel("Açılışlar"))
-        left_layout.addWidget(self._openings_list, stretch=1)
-        left_layout.addWidget(QLabel("Variantlar"))
-        left_layout.addWidget(self._variations_list, stretch=1)
+        left_layout.addWidget(self._openings_list, stretch=2)
+        left_layout.addWidget(self._tabs, stretch=3)
 
         splitter = QSplitter()
         splitter.addWidget(left)
-        splitter.addWidget(self._player)
+        splitter.addWidget(self._center)
         splitter.addWidget(self._details)
         splitter.setStretchFactor(0, 1)
         splitter.setStretchFactor(1, 6)
         splitter.setStretchFactor(2, 2)
-        splitter.setSizes([200, 850, 300])
+        splitter.setSizes([240, 820, 300])
 
         layout = QHBoxLayout(self)
         layout.addWidget(splitter)
 
         self._openings_list.currentTextChanged.connect(self._show_opening)
         self._variations_list.currentRowChanged.connect(self._show_variation)
+        self._endgames_list.currentRowChanged.connect(self._show_endgame)
+        self._games_list.currentRowChanged.connect(self._show_game)
+        self._tabs.currentChanged.connect(self._show_tab)
 
         self._openings_list.addItems(service.list_names())
         if self._openings_list.count() > 0:
@@ -110,27 +130,93 @@ class OpeningsPage(QWidget):
         if 0 <= row < self._variations_list.count():
             self._variations_list.setCurrentRow(row)
 
+    def _update_tab_titles(self) -> None:
+        opening = self._opening
+        counts = (
+            (len(opening.variations), len(opening.endgames), len(opening.games))
+            if opening is not None
+            else (0, 0, 0)
+        )
+        for index, (title, count) in enumerate(
+            zip(("Variantlar", "Sonluqlar", "Nümunə oyunlar"), counts)
+        ):
+            self._tabs.setTabText(index, f"{title} ({count})" if count else title)
+
     def _show_opening(self, name: str) -> None:
         self._opening = self._service.get_opening(name)
-        self._variations_list.clear()
+        lists = (self._variations_list, self._endgames_list, self._games_list)
+        for section in lists:
+            section.blockSignals(True)
+            section.clear()
         self._player.clear()
+        self._center.setCurrentWidget(self._player)
 
-        if self._opening is None:
+        opening = self._opening
+        if opening is not None:
+            self._variations_list.addItems([v.name for v in opening.variations])
+            self._endgames_list.addItems([t.title for t in opening.endgames])
+            self._games_list.addItems([g.title for g in opening.games])
+        for section in lists:
+            section.blockSignals(False)
+        self._update_tab_titles()
+
+        if opening is None:
             self._details.setHtml("<p>Açılış tapılmadı.</p>")
             return
+        self._details.setHtml(opening_to_html(opening))
+        self._show_tab(self._tabs.currentIndex())
 
-        self._details.setHtml(opening_to_html(self._opening))
-        self._variations_list.addItems([v.name for v in self._opening.variations])
-        if self._variations_list.count() > 0:
-            self._variations_list.setCurrentRow(0)
+    def _show_tab(self, index: int) -> None:
+        """Show the selected item of the chosen tab (or an empty-section note)."""
+        if self._opening is None:
+            return
+        lists = (self._variations_list, self._endgames_list, self._games_list)
+        handlers = (self._show_variation, self._show_endgame, self._show_game)
+        kinds = ("variant", "sonluq mövzusu", "nümunə oyun")
+        section = lists[index]
+        if section.count() == 0:
+            self._player.clear()
+            self._center.setCurrentWidget(self._player)
+            if index == 0:
+                self._details.setHtml(opening_to_html(self._opening))
+            else:
+                self._details.setHtml(empty_section_html(kinds[index]))
+            return
+        if section.currentRow() < 0:
+            section.setCurrentRow(0)  # its signal shows the item
+        else:
+            handlers[index](section.currentRow())
 
     def _show_variation(self, row: int) -> None:
         if self._opening is None or not 0 <= row < len(self._opening.variations):
             return
+        self._center.setCurrentWidget(self._player)
+        self._details.setHtml(opening_to_html(self._opening))
         self._player.set_variation(
             self._opening.variations[row],
             flipped=self._opening.color == "black",
         )
+
+    def _show_endgame(self, row: int) -> None:
+        if self._opening is None or not 0 <= row < len(self._opening.endgames):
+            return
+        topic = self._opening.endgames[row]
+        self._details.setHtml(endgame_to_html(topic))
+        if topic.fen:
+            self._position_board.set_flipped(self._opening.color == "black")
+            self._position_board.set_fen(topic.fen)
+            self._center.setCurrentWidget(self._position_board)
+        else:
+            self._player.clear()
+            self._center.setCurrentWidget(self._player)
+
+    def _show_game(self, row: int) -> None:
+        if self._opening is None or not 0 <= row < len(self._opening.games):
+            return
+        game = self._opening.games[row]
+        self._details.setHtml(game_to_html(game))
+        self._center.setCurrentWidget(self._player)
+        self._player.set_variation(game.as_variation(), flipped=False)
 
 
 class MainWindow(QMainWindow):

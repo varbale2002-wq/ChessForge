@@ -8,6 +8,7 @@ from chessforge.infrastructure.database import OpeningRepository
 from chessforge.modules.sample_openings import all_samples
 from chessforge.services.repertoire_import import (
     ImportReport,
+    default_repertoire_path,
     import_openings,
     load_openings,
     same_line,
@@ -125,3 +126,10 @@ class OpeningService:
             if name not in keep:
                 self._repository.dismiss(name)
         return len(openings)
+
+    def install_default_content(self) -> ImportReport | None:
+        """Add the built-in content (the Italian Game) without touching the user's work."""
+        path = default_repertoire_path()
+        if not path.exists():
+            return None
+        return self.import_repertoire(path)

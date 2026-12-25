@@ -20,6 +20,12 @@ class ImportReport:
     added_openings: list[str] = field(default_factory=list)
     added_variations: int = 0
     skipped_variations: int = 0
+    added_sections: int = 0
+
+
+def default_repertoire_path() -> Path:
+    """The content every fresh install starts with."""
+    return Path(__file__).resolve().parent.parent / "resources" / "italian_game.json"
 
 
 def builtin_repertoire_path() -> Path:
@@ -105,6 +111,21 @@ def import_openings(repository: OpeningRepository, openings: list[Opening]) -> I
             existing.add_variation(variation)
             report.added_variations += 1
             changed = True
+        if not existing.idea and incoming.idea:
+            existing.idea = incoming.idea
+            changed = True
+        known_topics = {topic.title for topic in existing.endgames}
+        for topic in incoming.endgames:
+            if topic.title not in known_topics:
+                existing.add_endgame(topic)
+                report.added_sections += 1
+                changed = True
+        known_games = {game.title for game in existing.games}
+        for game in incoming.games:
+            if game.title not in known_games:
+                existing.add_game(game)
+                report.added_sections += 1
+                changed = True
         if changed:
             repository.save(existing)
     return report

@@ -22,10 +22,16 @@ RESOURCES = Path(__file__).resolve().parent.parent / "src" / "chessforge" / "res
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--restore", type=Path, help="restore openings from a backup file")
+    parser.add_argument(
+        "--file",
+        "--restore",
+        dest="restore",
+        type=Path,
+        help="load this JSON file instead of the default (also restores a backup)",
+    )
     args = parser.parse_args()
 
-    source = args.restore or RESOURCES / "openings_eco.json"
+    source = args.restore or RESOURCES / "italian_game.json"
     new_openings = load_openings(source)
     service = OpeningService(OpeningRepository(default_db_path()))
     lines = sum(len(opening.variations) for opening in new_openings)

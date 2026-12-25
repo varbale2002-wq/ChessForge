@@ -51,9 +51,12 @@ def explanation_html(variation: Variation | None, current: int) -> str:
     if note:
         body = escape(note)
     else:
-        body = "<i>Bu gediş üçün izah hələ yazılmayıb.</i>"
-        if variation.idea:
-            extra = f"<p><b>Xəttin ideyası:</b> {escape(variation.idea)}</p>"
+        if any(variation.notes):
+            body = "<i>Bu gedişə ayrıca şərh yoxdur.</i>"
+        else:
+            body = "<i>Bu gediş üçün izah hələ yazılmayıb.</i>"
+            if variation.idea:
+                extra = f"<p><b>Xəttin ideyası:</b> {escape(variation.idea)}</p>"
     return f"<h3>{label}</h3><p>{body}</p>{extra}"
 
 
